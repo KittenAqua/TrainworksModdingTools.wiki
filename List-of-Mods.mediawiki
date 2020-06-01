@@ -20,6 +20,11 @@ Allows you to start your runs with any amount of gold you wish.
 
 Forces the Logbook to show all cards (even locked ones). Does not modify game progress, so if you disable this mod after running it once your Logbook will go back to the way it was.
 
+== Skip Intro FMV ==
+[https://github.com/RawsomeGH/MT_SkipIntroFMV/releases Download]
+
+Prevents playback of the intro FMV.
+
 = External Tools =
 == Conductor ==
 [https://github.com/adambennett/MT-Conductor/releases Download]
