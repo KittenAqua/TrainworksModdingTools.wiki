@@ -1,0 +1,27 @@
+= API Mods =
+== Monster Train Modding API ==
+[https://github.com/KittenAqua/MonsterTrainModdingAPI/releases Download]
+
+Under construction, name pending! Modding API. Will eventually provide much more functionality than it does. Currently supports addition of custom cards.
+
+= General Mods =
+== All or Nothing ==
+[https://github.com/crazyjackel/AllOrNothing/blob/master/AllOrNothing.dll Download]
+
+When you draft a card, you draft all three, have fun trying to win!
+
+== Moneybags ==
+[https://github.com/adambennett/MT-StartingGoldMod/releases Download]
+
+Allows you to start your runs with any amount of gold you wish.
+
+== Scribble ==
+[https://github.com/adambennett/MT-Scribble/releases Download]
+
+Forces the Logbook to show all cards (even locked ones). Does not modify game progress, so if you disable this mod after running it once your Logbook will go back to the way it was.
+
+= External Tools =
+== Conductor ==
+[https://github.com/adambennett/MT-Conductor/releases Download]
+
+Still under construction! A mod manager used to make installing, updating and configuring mods for Monster Train simple and easy.
