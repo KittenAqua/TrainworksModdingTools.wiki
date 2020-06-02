@@ -10,6 +10,11 @@ Under construction, name pending! Modding API. Will eventually provide much more
 
 When you draft a card, you draft all three, have fun trying to win!
 
+== Annoying Dog ==
+[https://github.com/crazyjackel/AnnoyingDoge Download]
+
+Adds an Annoying Dog in case you want that for some reason.
+
 == Moneybags ==
 [https://github.com/adambennett/MT-StartingGoldMod/releases Download]
 
