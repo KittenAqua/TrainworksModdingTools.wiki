@@ -31,7 +31,17 @@ Forces the Logbook to show all cards (even locked ones). Does not modify game pr
 Prevents playback of the intro FMV.
 
 = External Tools =
+== BepInEx Log Provider ==
+[https://github.com/harbingerofme/MonsterTrainmods/releases Download]
+
+Did you mess up something weird in the assembly-csharp for MonsterTrain like I did? Do you just want prettier logprinting? Then the BepInExLogProvider is the plugin for you. It pipes all Logs to the appropriate BepInEx loglevels.
+
 == Conductor ==
 [https://github.com/adambennett/MT-Conductor/releases Download]
 
 Still under construction! A mod manager used to make installing, updating and configuring mods for Monster Train simple and easy. Preview release is a bit buggy, but it can properly launch the game with/without mods loaded, so you don't have to delete all your mods to play vanilla.
+
+== Supress Chatter ==
+[https://github.com/harbingerofme/MonsterTrainmods/releases Download]
+
+Turned your log to verbose so you could see what's going on? Getting annoyed you are constantly getting scrolled down by CHATTER logs? Then this is the mod for you.
