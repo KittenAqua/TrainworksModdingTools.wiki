@@ -34,4 +34,4 @@ Prevents playback of the intro FMV.
 == Conductor ==
 [https://github.com/adambennett/MT-Conductor/releases Download]
 
-Still under construction! A mod manager used to make installing, updating and configuring mods for Monster Train simple and easy.
+Still under construction! A mod manager used to make installing, updating and configuring mods for Monster Train simple and easy. Preview release is a bit buggy, but it can properly launch the game with/without mods loaded, so you don't have to delete all your mods to play vanilla.
