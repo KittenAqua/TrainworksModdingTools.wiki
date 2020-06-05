@@ -32,3 +32,9 @@ An in-development API that will simplify the environment for modding monster tra
 - [uTinyRipper](https://github.com/mafaca/UtinyRipper)
 
 Used to extract, browse and export Unity assets from Monster Train.
+
+## Debugging
+
+- [RuntimeUnityEditor](https://github.com/ManlyMarco/RuntimeUnityEditor)
+
+Useful for debugging Monster Train and custom BepInEx plugins while the game is actually running.
