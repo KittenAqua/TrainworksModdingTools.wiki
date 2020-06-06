@@ -31,7 +31,7 @@ Forces the Logbook to show all cards (even locked ones). Does not modify game pr
 Prevents playback of the intro FMV.
 
 == Stoker Deck Editor ==
-[https://github.com/crazyjackel/Stoker/releases/tag/v1.0 Download]
+[https://github.com/crazyjackel/Stoker/releases Download]
 
 A Tool that allows visual in-game deck editing.
 
