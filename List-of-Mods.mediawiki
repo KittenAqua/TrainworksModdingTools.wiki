@@ -35,6 +35,16 @@ Prevents playback of the intro FMV.
 
 A Tool that allows visual in-game deck editing.
 
+== Do Not Random Melting Remnant ==
+[https://github.com/JohnnyBazooka89/MTModDoNotRandomMeltingRemnant/releases Download]
+
+A mod that makes you never random Melting Remnant.
+
+== Full Clan ==
+[https://github.com/JohnnyBazooka89/MTModFullClan/releases Download]
+
+A mod that makes it possible to play any clan as primary and secondary at the same time.
+
 = External Tools =
 == BepInEx Log Provider ==
 [https://github.com/harbingerofme/MonsterTrainmods/releases Download]
