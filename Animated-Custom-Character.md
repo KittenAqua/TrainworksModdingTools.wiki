@@ -41,7 +41,7 @@ Some Notes:
 ![Json File should look like this](https://i.imgur.com/rgHfigu.png)
 
 ## Unity Game Engine
-### Installation
+### Unity Installation
 In case you do not have the Unity Game Engine, it highly recommended to download the Unity Hub at https://unity3d.com/get-unity/download
 
 Once you have Unity Hub, head over to https://unity3d.com/get-unity/download/archive and go under there 2018.X section and get the latest Edition of Unity 2018.4.X. Click on the Unity Hub button and you should get Unity 2018.4.X
