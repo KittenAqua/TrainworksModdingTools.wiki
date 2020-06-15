@@ -12,4 +12,20 @@ For those familiar with an aspect of this guide, this TLDR will provide you with
 5. Create a Project using MonsterTrainModdingAPI, create a CardDataBuilder and within the Card set up your Character
 6. Set the SpriteBundleLoadingInfo to have your asset bundles name as its first parameter and your Sprite name as the second parameter, use the third parameter if you intend to have your asset bundle kept in a sub-folder of your plugin folder, do the same with SkeletonDataBundleLoadingInfo except with your SkeletonAnimation's name as the second parameter.
 7. If you did everything right it should work!
-## Full Walkthrough
+# Full Walkthrough
+## DragonBones
+### Installation
+To begin, you need to Install Dragon Bones Pro v5.6.3, which can currently be found at https://docs.egret.com/dragonbones/en/index.html
+Earlier versions of Dragon Bones Pro also work, but v5.6.3 does not require registration in order for you to export, which can save time and headache.
+Alternatively, you can purchase Spine Essential at http://esotericsoftware.com/ which offers a premium version of the Dragon Bones Pro Workflow with fewer bugs and fancier exports.
+### Usage
+For tutorials on the Usage of Dragon Bones Pro, Check out this video series: https://www.youtube.com/watch?v=GGD1jE2cpGM
+
+Some Notes:
+1. It is imperative that your Animation name is one of the Following: Idle, Attack, HitReact, Idle_Relentless, Spell, or Death. Your Animation will not play in-game if that is not one of your Animation names.
+
+![Make Sure Its Named like this](https://i.imgur.com/nRVhSwt.png)
+
+2. When you are ready to export, go under File > Export and make sure that the Type Dropdown is Spine, Data Version is 3.3 and Output Path is somewhere you can find your files
+
+![The Following Settings Work](https://i.imgur.com/W51G1FH.png)
