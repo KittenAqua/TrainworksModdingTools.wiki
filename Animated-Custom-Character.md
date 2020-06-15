@@ -16,7 +16,9 @@ For those familiar with an aspect of this guide, this TLDR will provide you with
 ## DragonBones
 ### Installation
 To begin, you need to Install Dragon Bones Pro v5.6.3, which can currently be found at https://docs.egret.com/dragonbones/en/index.html
+
 Earlier versions of Dragon Bones Pro also work, but v5.6.3 does not require registration in order for you to export, which can save time and headache.
+
 Alternatively, you can purchase Spine Essential at http://esotericsoftware.com/ which offers a premium version of the Dragon Bones Pro Workflow with fewer bugs and fancier exports.
 ### Usage
 For tutorials on the Usage of Dragon Bones Pro, Check out this video series: https://www.youtube.com/watch?v=GGD1jE2cpGM
