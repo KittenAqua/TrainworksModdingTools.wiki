@@ -31,3 +31,8 @@ Some Notes:
 2. When you are ready to export, go under File > Export and make sure that the Type Dropdown is Spine, Data Version is 3.3 and Output Path is somewhere you can find your files
 
 ![The Following Settings Work](https://i.imgur.com/W51G1FH.png)
+
+3. To make sure that the files will be able to properly be imported into unity, it is imperative that you alter the names and some text of the files outputted by Dragon Bones. Failure to do so may result in Spine.Unity being unable to recognize one of your files. If you are using Spine as your main tool, your export may automatically do these fixes.
+* Rename the Atlas File exported by DragonBones to be [Name].atlas.txt
+* Inside the [name].json file after **"skeleton":{** add "**spine":"3.6.07-beta"**
+
