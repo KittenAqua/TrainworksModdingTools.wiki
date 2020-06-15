@@ -36,4 +36,7 @@ Some Notes:
 * Rename the Atlas File exported by DragonBones to be [Name].atlas.txt, so that it is recognized as a text file rather than an atlas file
 * Inside the [Name].json file after **"skeleton":{** add "**spine":"3.6.07-beta",**, so that your [Name].json file is recognized later by Unity as being a valid Skeleton JSON file.
 
+![Should Look like this.](https://i.imgur.com/1n2htDE.png)
+
+![Json File should look like this](https://i.imgur.com/rgHfigu.png)
 
