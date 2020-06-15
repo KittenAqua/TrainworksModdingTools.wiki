@@ -49,4 +49,10 @@ Once you have Unity Hub, head over to https://unity3d.com/get-unity/download/arc
 Other Future Versions of Unity can also work, but 2018.4.X versions are recommended because it minimizes the possibility of bugs and/or glitches that can occur between your Assets and Monster Train.
 
 ### Spine for Unity Installation
-Open up Unity Hub and create a New Unity Project using your version of choice. Once your project has opened, we need to get to work on importing Spine for Unity. Luckily, the Installation is quite easy: just download one of the packages at http://esotericsoftware.com/spine-unity-download, I personally recommend Spine 3.7 found under older versions as it is likely to be the version used by Monster Train. Once you have the file, double click it and it should start installing into your open Unity Project.
+Open up Unity Hub and create a New Unity Project using your version of choice. 
+
+Once your project has opened, we need to get to work on importing Spine for Unity. 
+
+Luckily, the Installation is quite easy: just download one of the packages at http://esotericsoftware.com/spine-unity-download, I personally recommend Spine 3.7 found under older versions as it is likely to be the version used by Monster Train. 
+
+Once you have the file, double click it and it should start installing into your open Unity Project.
