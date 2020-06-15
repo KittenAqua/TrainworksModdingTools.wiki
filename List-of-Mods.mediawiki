@@ -58,6 +58,11 @@ NOTE: this has MMHook as an additional dependency
 
 Did you mess up something weird in the assembly-csharp for MonsterTrain like I did? Do you just want prettier logprinting? Then the BepInExLogProvider is the plugin for you. It pipes all Logs to the appropriate BepInEx loglevels.
 
+== BepInEx Configuration Manager ==
+[https://github.com/BepInEx/BepInEx.ConfigurationManager/releases/tag/v15.1 Download]
+
+A tool for changing configuration settings with an easy to use GUI in game. Default button to open GUI is F1 and you can edit all configuration for mods in this menu. You do not need to add this as a dependency for it to work.
+
 == Conductor ==
 [https://github.com/adambennett/MT-Conductor/releases Download]
 
