@@ -33,6 +33,7 @@ Some Notes:
 ![The Following Settings Work](https://i.imgur.com/W51G1FH.png)
 
 3. To make sure that the files will be able to properly be imported into unity, it is imperative that you alter the names and some text of the files outputted by Dragon Bones. Failure to do so may result in Spine.Unity being unable to recognize one of your files. If you are using Spine as your main tool, your export may automatically do these fixes.
-* Rename the Atlas File exported by DragonBones to be [Name].atlas.txt
-* Inside the [name].json file after **"skeleton":{** add "**spine":"3.6.07-beta",**
+* Rename the Atlas File exported by DragonBones to be [Name].atlas.txt, so that it is recognized as a text file rather than an atlas file
+* Inside the [Name].json file after **"skeleton":{** add "**spine":"3.6.07-beta",**, so that your [Name].json file is recognized later by Unity as being a valid Skeleton JSON file.
+
 
