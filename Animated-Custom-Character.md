@@ -40,3 +40,13 @@ Some Notes:
 
 ![Json File should look like this](https://i.imgur.com/rgHfigu.png)
 
+## Unity Game Engine
+### Installation
+In case you do not have the Unity Game Engine, it highly recommended to download the Unity Hub at https://unity3d.com/get-unity/download
+
+Once you have Unity Hub, head over to https://unity3d.com/get-unity/download/archive and go under there 2018.X section and get the latest Edition of Unity 2018.4.X. Click on the Unity Hub button and you should get Unity 2018.4.X
+
+Other Future Versions of Unity can also work, but 2018.4.X versions are recommended because it minimizes the possibility of bugs and/or glitches that can occur between your Assets and Monster Train.
+
+### Spine for Unity Installation
+Open up Unity Hub and create a New Unity Project using your version of choice. Once your project has opened, we need to get to work on importing Spine for Unity. Luckily, the Installation is quite easy: just download one of the packages at http://esotericsoftware.com/spine-unity-download, I personally recommend Spine 3.7 found under older versions as it is likely to be the version used by Monster Train. Once you have the file, double click it and it should start installing into your open Unity Project.
