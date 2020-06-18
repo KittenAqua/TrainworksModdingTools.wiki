@@ -66,7 +66,9 @@ Once Spine is installed, it is time to get your animations into Unity.
     * Right-Click inside your New Folder, Select Create then Spine then Spine Atlas Asset, set materials to 1, dragging and dropping both your atlas.txt file and your material into their respective places.
     * Right-Click inside your New Folder, Select Create then Spine then SkeletonData Asset, set atlas assets size to be 1 and drag and drop the last remaining file of the three into the Skeleton JSON section and your Atlas Asset into the Atlas Asset Area. Set Scale to 0.01. If it worked Mix Settings, Preview, and other information should appear.
 When done your Skeleton Asset should look like this:
-![Should Look Life this](https://i.imgur.com/VkKOxjq.png)
+<p align="center">
+<img width="460" height="400" src="https://i.imgur.com/VkKOxjq.png">
+</p>
 4. Now we need to create the Skeleton Animation, Right-Click on the Area denoted by SampleScene (by default), or whatever your Scene's name is. Select Spine then Skeleton Animation. Left-Click on the newly created asset and scroll down, in the area marked for SkeletonData Asset, Drag and Drop your SkeletonData Asset. Now test that everything worked as it intended by selecting your Animation in the Animation Name dropdown and pressing the play symbol near the top middle of your screen. If it all worked, you should see your animation play on your screen.
 5. Left Click on your Skeleton Animation Asset and Drag and Drop it into your Folder, Right-Click and Rename it to be something you can remember. (I suggest naming it something like SkeleAnim_[Character Name])
 
