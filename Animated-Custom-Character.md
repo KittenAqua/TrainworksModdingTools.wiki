@@ -49,10 +49,22 @@ Once you have Unity Hub, head over to https://unity3d.com/get-unity/download/arc
 Other Future Versions of Unity can also work, but 2018.4.X versions are recommended because it minimizes the possibility of bugs and/or glitches that can occur between your Assets and Monster Train.
 
 ### Spine for Unity Installation
-Open up Unity Hub and create a New Unity Project using your version of choice. 
+Open up Unity Hub and create a New 2D Unity Project using your version of choice. 
 
 Once your project has opened, we need to get to work on importing Spine for Unity. 
 
 Luckily, the Installation is quite easy: just download one of the packages at http://esotericsoftware.com/spine-unity-download, I personally recommend Spine 3.7 found under older versions as it is likely to be the version used by Monster Train. 
 
 Once you have the file, double click it and it should start installing into your open Unity Project.
+
+### Setting up your project
+Once Spine is installed, it is time to get your animations into Unity.
+1. Create a New Folder with whatever name you want inside your Assets Folder, this is where we are going to put the Assets Created by our Export. (To Create a Folder, right-click inside your Assets Folder, selecting Create then Folder)
+2. Inside your Folder, press Show In Explorer, this will open up your Explorer System, drag and drop your exports into your folder, then click back on unity.
+3. If three news items appear, jump to step #4, else wise we need to create those Assets ourselves:
+    * Right-Click inside your New Folder, Select Create then Material. Select your newly created a material and look for the Shader Drop-down, Select Spine, then Skeleton. Drag and Drop your Sprite into the Section marked as Main Texture.
+    * Right-Click inside your New Folder, Select Create then Spine then Spine Atlas Asset, set materials to 1, dragging and dropping both your atlas.txt file and your material into their respective places.
+    * Right-Click inside your New Folder, Select Create then Spine then SkeletonData Asset, set atlas assets size to be 1 and drag and drop the last remaining file of the three into the Skeleton JSON section and your Atlas Asset into the Atlas Asset Area. Set Scale to 0.01. If it worked Mix Settings, Preview, and other information should appear.
+4. 
+
+### Preparations for Bundling
