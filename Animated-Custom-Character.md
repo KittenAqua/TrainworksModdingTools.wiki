@@ -26,7 +26,7 @@ For tutorials on the Usage of Dragon Bones Pro, Check out this video series: htt
 Some Notes:
 1. It is imperative that your Animation name is one of the Following: Idle, Attack, HitReact, Idle_Relentless, Spell, or Death. Your Animation will not play in-game if that is not one of your Animation names.
 
-![Make Sure Its Named like this](https://i.imgur.com/nRVhSwt.png)
+![Make Sure It's Named like this](https://i.imgur.com/nRVhSwt.png)
 
 2. When you are ready to export, go under File > Export and make sure that the Type Dropdown is Spine, Data Version is 3.3 and Output Path is somewhere you can find your files
 
@@ -65,6 +65,43 @@ Once Spine is installed, it is time to get your animations into Unity.
     * Right-Click inside your New Folder, Select Create then Material. Select your newly created a material and look for the Shader Drop-down, Select Spine, then Skeleton. Drag and Drop your Sprite into the Section marked as Main Texture.
     * Right-Click inside your New Folder, Select Create then Spine then Spine Atlas Asset, set materials to 1, dragging and dropping both your atlas.txt file and your material into their respective places.
     * Right-Click inside your New Folder, Select Create then Spine then SkeletonData Asset, set atlas assets size to be 1 and drag and drop the last remaining file of the three into the Skeleton JSON section and your Atlas Asset into the Atlas Asset Area. Set Scale to 0.01. If it worked Mix Settings, Preview, and other information should appear.
-4. 
+When done your Skeleton Asset should look like this:
+![Should Look Life this](https://i.imgur.com/VkKOxjq.png)
+4. Now we need to create the Skeleton Animation, Right-Click on the Area denoted by SampleScene (by default), or whatever your Scene's name is. Select Spine then Skeleton Animation. Left-Click on the newly created asset and scroll down, in the area marked for SkeletonData Asset, Drag and Drop your SkeletonData Asset. Now test that everything worked as it intended by selecting your Animation in the Animation Name dropdown and pressing the play symbol near the top middle of your screen. If it all worked, you should see your animation play on your screen.
+5. Left Click on your Skeleton Animation Asset and Drag and Drop it into your Folder, Right-Click and Rename it to be something you can remember. (I suggest naming it something like SkeleAnim_[Character Name])
 
 ### Preparations for Bundling
+
+Now we have all of our Assets properly in our project, we now just need to Bundle them together, for that we are going to need to quickly write a script. Importing Spine should have made a folder inside Assets named Editor, if not create a folder named Editor.
+
+Inside your Editor Folder, Right-Click and Make a Script by pressing Create then C# Script, name that Script: AssetBundler, double-click to open that file and paste inside the following information, then save:
+```
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEditor;
+using System.IO;
+
+public class AssetBundler : MonoBehaviour
+{
+    [MenuItem("Assets/Build AssetBundles")]
+    static void BuildAllAssetBundles()
+    {
+        string assetBundleDirectory = "Assets/AssetBundles";
+        if (!Directory.Exists(assetBundleDirectory))
+        {
+            Directory.CreateDirectory(assetBundleDirectory);
+        }
+        BuildPipeline.BuildAssetBundles(assetBundleDirectory,
+                                        BuildAssetBundleOptions.None,
+                                        BuildTarget.StandaloneWindows);
+    }
+}
+```
+Now we need to mark our Assets to be a part of our Asset Bundle, Select the Skeleton Animation Asset that you created earlier. In the Bottom-Right, you should see a section marked Asset Labels. On the first dropdown select it and press new, type in a name (I suggest you name it: [ModName]data). Whatever your name is, it will automatically be converted to lowercase.
+
+One Last Optional Thing: I suggest you import an image that you can use as a non-animated version of your animated character. Rename the image to something you can remember and under the Asset Labels dropdown select your previously named asset bundle.
+
+When you are ready to bundle, go to the top left and find Assets then select Build AssetBundles, wait a bit, then go over to the folder named AssetBundles. Right-Click on the Folder and show in explorer, look for the file with your only your asset bundles name that is not a meta-file, copy and paste it into your Monster Train Plugins Folder at C:\Program Files (x86)\Steam\steamapps\common\Monster Train\BepInEx\plugins
+
+## Visual Studio 
