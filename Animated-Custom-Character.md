@@ -102,7 +102,7 @@ public class AssetBundler : MonoBehaviour
 ```
 Now we need to mark our Assets to be a part of our Asset Bundle, Select the Skeleton Animation Asset that you created earlier. In the Bottom-Right, you should see a section marked Asset Labels. On the first dropdown select it and press new, type in a name (I suggest you name it: [ModName]data). Whatever your name is, it will automatically be converted to lowercase.
 
-One Last Optional Thing: I suggest you import an image that you can use as a non-animated version of your animated character. Rename the image to something you can remember and under the Asset Labels dropdown select your previously named asset bundle.
+One Last Thing: I suggest you import an image that you can use as a non-animated version of your animated character. Rename the image to something you can remember and under the Asset Labels dropdown select your previously named asset bundle.
 
 When you are ready to bundle, go to the top left and find Assets then select Build AssetBundles, wait a bit, then go over to the folder named AssetBundles. Right-Click on the Folder and show in explorer, look for the file with your only your asset bundles name that is not a meta-file, copy and paste it into your Monster Train Plugins Folder at C:\Program Files (x86)\Steam\steamapps\common\Monster Train\BepInEx\plugins
 
@@ -124,11 +124,14 @@ Find at C:\Program Files (x86)\Steam\steamapps\common\Monster Train\MonsterTrain
 - UnityEngine.UI.dll
 ```
 
-Rename Class1 to be Plugin and add the following code:
-replacing all the things in the brackets with the following
-[ProjectName] should be whatever you named your project
+Rename Class1 to be Plugin and add the following code and then replace the bracketed information with the following:
+
+[Project Name] should be whatever you named your project
+
 [ModId] should be replaced with io.github.[Your Username].[Shorthand for your Mod], an example might be io.github.xxx_MonsterTrainFan_xxx.myAweMod
+
 [ModName] should be the non-Shorthand version of your mod's name, an example might be myAwesomeMod
+
 [ModVersion] should be the version, an example might be "0.1"
 
 ```
@@ -137,7 +140,7 @@ using BepInEx;
 using MonsterTrainModdingAPI.Interfaces;
 using HarmonyLib;
 
-namespace [ProjectName]
+namespace [Project Name]
 {
     [BepInPlugin(ModID, ModName, ModVersion)]
     [BepInProcess("MonsterTrain.exe")]
@@ -145,39 +148,78 @@ namespace [ProjectName]
     [BepInDependency("api.modding.train.monster")]
     public class Plugin : BaseUnityPlugin, IInitializable
     {
-        public const string ModID = "[ModName]";
-        public const string ModName = "Council Clan Mod";
-        public const string ModVersion = "0.1";
+        public const string ModID = "[ModID]";
+        public const string ModName = "[ModName]";
+        public const string ModVersion = "[ModVersion]";
         public void Initialize()
         {
             var harmony = new Harmony(ModID);
             harmony.PatchAll();
 
-            //Your code will go here:
+            //Your code here:
             
-            //
         }
     }
 }
 ```
 
-Now go up to Project and click add Class, name that class to be the card you want to make without spaces followed by Creator, ex: MyAwesomeCharacterCreator.
+Now go up to Project and click add Class, then name that class to be the card you want to make without spaces followed by Creator, ex: MyAwesomeCharacterCreator.
 
-Set it up so that your class looks like this
+Take this code and replace the bracketed information with the following:
+
+[Project Name] with your projects name
+
+[Class Name] with the name of the class when you added this class.
+
+[CardId] with your mods' name followed by an underscore then your cards name, for example, myAwesomeMod_myAwesomeCharacter
+
+[CardName] with your cards' name
+
+[CharacterID] with your mods' name followed by an underscore followed by Character followed by your cards name, for example, myAwesomeMod_Character_myAwesomeCharacter
+
+[CharacterName] with your character's name.
+
+[Bundlepath] should include your bundle's path, if it is in the plugin folder that would be just your bundle's name, else it should be something similar to "myFolder/myBundleName"
+
+[Assetname_Sprite] the name of the sprite that you bundled
+
+[Assetname_Skeleton] the name of the Skeleton Animation you bundled
+
+Feel free to play around with other settings
 ```
 using System;
 using MonsterTrainModdingAPI.Builders;
+using MonsterTrainModdingAPI.Managers;
+using MonsterTrainModdingAPI.Enums.MTCardPools;
 using System.Collections.Generic;
+using HarmonyLib;
 using System.Text;
 
-namespace CouncilClan
+namespace [Project Name]
 {
-    class LaFayCreator
+    [HarmonyPatch(typeof(SaveManager), "SetupRun")]
+    class AddToStartingDeck
+    {
+        static void Postfix(ref SaveManager __instance)
+        {
+            __instance.AddCardToDeck(CustomCardManager.GetCardDataByID("[CardID]"));
+        }
+    }
+    class [Class Name]
     {
         public static void RegisterCard()
         {
             new CardDataBuilder
             {
+                CardID = "[CardID]",
+                Name = "[CardName]",
+                Cost = 2,
+                CardType = CardType.Monster,
+                TargetsRoom = true,
+                Targetless = false,
+                Rarity = CollectableRarity.Rare,
+                BundleLoadingInfo = new CustomAssetManager.AssetBundleLoadingInfo("[Assetname_Sprite]","[BundlePath]"),
+                CardPoolIDs = new List<string> { MTCardPoolIDs.GetIDForType(typeof(MTCardPool_UnitsAllBanner)) },
                 EffectBuilders = new List<CardEffectDataBuilder>
                 {
                     new CardEffectDataBuilder
@@ -186,12 +228,26 @@ namespace CouncilClan
                         TargetMode = TargetMode.DropTargetCharacter,
                         ParamCharacterDataBuilder = new CharacterDataBuilder
                         {
-
+                            CharacterID = "[CharacterID]",
+                            Name = "[CharacterName]",
+                            SkeletonAnimationBundleLoadingInfo = new CustomAssetManager.AssetBundleLoadingInfo("[Assetname_Skeleton]","[BundlePath]"),
+                            SpriteBundleLoadingInfo = new CustomAssetManager.AssetBundleLoadingInfo("[Assetname_Sprite]","[BundlePath]"),
+                            Size = 2,
+                            AttackDamage = 5,
+                            Health = 15,
                         }
                     }
-                }
+                },
+
             }.BuildAndRegister();
         }
     }
 }
 ```
+
+Go back to your Plugin folder and write the following under the line that says //Your code here
+```
+[Class Name].RegisterCard()
+```
+
+Finally, it time to make your mod, go over to Build and press Build Solution. Go over to the place where you made your visual studio project and press Bin, then Debug, then netstandard2.0, look for your mod's name and copy and paste the .dll into your plugins folder. Run the game and start a new run, at the beginning of the run you should get your card that summons your character that is animated in your way.
