@@ -107,3 +107,52 @@ One Last Optional Thing: I suggest you import an image that you can use as a non
 When you are ready to bundle, go to the top left and find Assets then select Build AssetBundles, wait a bit, then go over to the folder named AssetBundles. Right-Click on the Folder and show in explorer, look for the file with your only your asset bundles name that is not a meta-file, copy and paste it into your Monster Train Plugins Folder at C:\Program Files (x86)\Steam\steamapps\common\Monster Train\BepInEx\plugins
 
 ## Visual Studio 
+Create a Visual Studio Class Library Project if you dont have one already. Inside of Visual Studio, Add your references, which should include
+``` 
+- MonsterTrainModdingAPI.dll
+- BepInEx.dll
+- BepInEx.Harmony.dll
+- 0Harmony.dll
+- Assembly-CSharp.dll
+- Unity.Addressables.dll
+- UnityEngine.AssetBundleModule.dll
+- UnityEngine.CoreModule.dll
+- UnityEngine.dll
+- UnityEngine.UI.dll
+```
+
+Rename Class1 to be Plugin and add the following code:
+replacing all the things in the brackets with the following
+[ProjectName] should be whatever you named your project
+[ModId] should be replaced with io.github.[Your Username].[Shorthand for your Mod], an example might be io.github.xxx_MonsterTrainFan_xxx.myAweMod
+[ModName] should be the non-Shorthand version of your mod's name, an example might be myAwesomeMod
+[ModVersion] should be the version, an example might be "0.1"
+
+```
+using System;
+using BepInEx;
+using MonsterTrainModdingAPI.Interfaces;
+using HarmonyLib;
+
+namespace [ProjectName]
+{
+    [BepInPlugin(ModID, ModName, ModVersion)]
+    [BepInProcess("MonsterTrain.exe")]
+    [BepInProcess("MtLinkHandler.exe")]
+    [BepInDependency("api.modding.train.monster")]
+    public class Plugin : BaseUnityPlugin, IInitializable
+    {
+        public const string ModID = "[ModName]";
+        public const string ModName = "Council Clan Mod";
+        public const string ModVersion = "0.1";
+        public void Initialize()
+        {
+            var harmony = new Harmony(ModID);
+            harmony.PatchAll();
+
+            //Your code will go here:
+
+        }
+    }
+}
+```
