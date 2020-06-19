@@ -107,12 +107,15 @@ One Last Optional Thing: I suggest you import an image that you can use as a non
 When you are ready to bundle, go to the top left and find Assets then select Build AssetBundles, wait a bit, then go over to the folder named AssetBundles. Right-Click on the Folder and show in explorer, look for the file with your only your asset bundles name that is not a meta-file, copy and paste it into your Monster Train Plugins Folder at C:\Program Files (x86)\Steam\steamapps\common\Monster Train\BepInEx\plugins
 
 ## Visual Studio 
-Create a Visual Studio Class Library Project if you dont have one already. Inside of Visual Studio, Add your references, which should include
+Create a Visual Studio Class Library Project if you dont have one already. Inside of Visual Studio, Add your references by pressing Project then Add Reference, Look for the following:
 ``` 
+Download off of the Releases Pages or Build yourself, then put into C:\Program Files (x86)\Steam\steamapps\common\Monster Train\BepInEx\plugins:
 - MonsterTrainModdingAPI.dll
+Find at C:\Program Files (x86)\Steam\steamapps\common\Monster Train\BepInEx\core
 - BepInEx.dll
 - BepInEx.Harmony.dll
 - 0Harmony.dll
+Find at C:\Program Files (x86)\Steam\steamapps\common\Monster Train\MonsterTrain_Data\Managed
 - Assembly-CSharp.dll
 - Unity.Addressables.dll
 - UnityEngine.AssetBundleModule.dll
@@ -151,7 +154,43 @@ namespace [ProjectName]
             harmony.PatchAll();
 
             //Your code will go here:
+            
+            //
+        }
+    }
+}
+```
 
+Now go up to Project and click add Class, name that class to be the card you want to make without spaces followed by Creator, ex: MyAwesomeCharacterCreator.
+
+Set it up so that your class looks like this
+```
+using System;
+using MonsterTrainModdingAPI.Builders;
+using System.Collections.Generic;
+using System.Text;
+
+namespace CouncilClan
+{
+    class LaFayCreator
+    {
+        public static void RegisterCard()
+        {
+            new CardDataBuilder
+            {
+                EffectBuilders = new List<CardEffectDataBuilder>
+                {
+                    new CardEffectDataBuilder
+                    {
+                        EffectStateName = "CardEffectSpawnMonster",
+                        TargetMode = TargetMode.DropTargetCharacter,
+                        ParamCharacterDataBuilder = new CharacterDataBuilder
+                        {
+
+                        }
+                    }
+                }
+            }.BuildAndRegister();
         }
     }
 }
