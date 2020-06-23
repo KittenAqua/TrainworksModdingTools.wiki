@@ -102,7 +102,7 @@ public class AssetBundler : MonoBehaviour
 ```
 Now we need to mark our Assets to be a part of our Asset Bundle, Select the Skeleton Animation Asset that you created earlier. In the Bottom-Right, you should see a section marked Asset Labels. On the first dropdown select it and press new, type in a name (I suggest you name it: [ModName]data). Whatever your name is, it will automatically be converted to lowercase.
 
-One Last Thing: I suggest you import an image that you can use as a non-animated version of your animated character. Rename the image to something you can remember and under the Asset Labels dropdown select your previously named asset bundle.
+One Last Thing: I suggest you import an image that you can use as a non-animated version of your animated character. Rename the image to something you can remember and under the Asset Labels dropdown select your previously named asset bundle. If you wish to edit the Image using code, mark in its import settings advanced -> Read/Write. Note: not all properties of Import Settings are transferred over via asset bundles, so the API offers a code-based way to set and modify them once loaded.
 
 When you are ready to bundle, go to the top left and find Assets then select Build AssetBundles, wait a bit, then go over to the folder named AssetBundles. Right-Click on the Folder and show in explorer, look for the file with your only your asset bundles name that is not a meta-file, copy and paste it into your Monster Train Plugins Folder at C:\Program Files (x86)\Steam\steamapps\common\Monster Train\BepInEx\plugins
 
