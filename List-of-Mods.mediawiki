@@ -45,8 +45,8 @@ A mod that makes you never random Melting Remnant.
 
 A mod that makes it possible to play any clan as primary and secondary at the same time.
 
-== SemiRandomClanSelection ==
-[https://github.com/JackPendarvesRead/FluffyMonsterTrainMods/releases/tag/1.1.0 Download]
+== SemiRandomClanSelection v1.1.1 ==
+[https://github.com/JackPendarvesRead/FluffyMonsterTrainMods/releases/tag/1.1.1 Download]
 
 Depedency: MMHook
 
