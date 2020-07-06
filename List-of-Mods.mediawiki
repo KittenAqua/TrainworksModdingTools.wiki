@@ -45,21 +45,6 @@ A mod that makes you never random Melting Remnant.
 
 A mod that makes it possible to play any clan as primary and secondary at the same time.
 
-== SemiRandomClanSelection v1.1.1 ==
-[https://github.com/JackPendarvesRead/FluffyMonsterTrainMods/releases/tag/1.1.1 Download]
-
-Depedency: MMHook
-
-This mod changes the way random clan selection works.  
-Configurations:
-- ClanConstraints: if this is enabled you can select which primary/allied clans you wish to be permitted when you select random.
-- PrioritiseIncompletePairs: if this is enabled if you select random clan for which that pair of primary/allied has not completed the logbook entry for your selected covenant level.
-
-Note: this works whether you choose random-random or just want one half random and the other chosen.
-
-I advise using BepInEx Configuration Manager (see below in external tools) to edit the configuration but you can do it manually by editted the file in notepad or your text editer of choice.
-
-
 = External Tools =
 == BepInEx Log Provider ==
 [https://github.com/harbingerofme/MonsterTrainmods/releases Download]
