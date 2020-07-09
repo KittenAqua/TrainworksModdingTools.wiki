@@ -1,4 +1,4 @@
-If you wish to use custom assets in your plugin (sounds, images, etc), then you need to create an AssetBundle to hold all of those custom assets that can be downloaded alongside your plugin. To create an AssetBundle from basic assets, follow the steps below. 
+If you wish to use custom assets outside of sprites in your plugin (sounds, images, etc), then you need to create an AssetBundle to hold all of those custom assets that can be downloaded alongside your plugin. To create an AssetBundle from basic assets, follow the steps below. 
 
 1. Install [Unity 2018.4](https://unity3d.com/get-unity/download/archive)
 
