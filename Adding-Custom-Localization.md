@@ -30,6 +30,8 @@ You can get a sample csv (of all the text in game) by calling
 
 at any time. 
 
+CSV Template: https://docs.google.com/spreadsheets/d/1RxlbAcUtrf8RFC1eOE_NqWbgztq6ROJf-zwtPylHupw/edit?usp=sharing
+
 ## Issues
 
 Plural data is broken in the library when importing from csv, and I was too lazy to debug, so there's no plural support currently. Notes on how to implement are in the source file.
