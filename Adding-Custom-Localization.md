@@ -40,12 +40,12 @@ Plural data is broken in the library when importing from csv, and I was too lazy
 
 The following in descriptions will be replaced with the appropriate symbol or value
 
-key: 
+### key: 
 #: replace # with an a positive int
 
 Text: Replace with Text of your choice
 
-Special Symbols or Text:
+### Special Symbols or Text:
 [coin]
 
 [gold]
@@ -72,7 +72,7 @@ Special Symbols or Text:
 
 [freeze]
 
-Data Access:
+### Data Access:
 
 [effect#] refers to the effect at Index, can be used to access data of effectState
 
@@ -82,7 +82,7 @@ Data Access:
 
 [effect#.upgrade.bonussize]:
 
-Text Tags:
+### Text Tags:
 
 <b>Text</b>: Bolds Text
 
