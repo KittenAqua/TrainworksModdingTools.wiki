@@ -84,7 +84,7 @@ Text: Replace with Text of your choice
 
 ### Text Tags:
 
-<b>Text</b>: Bolds Text
+<plaintext><b>Text</b></plaintext>: Bolds Text
 
-<br>: Line Break
+<plaintext><br></plaintext>: Line Break
 
