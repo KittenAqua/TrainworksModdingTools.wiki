@@ -35,3 +35,34 @@ CSV Template: https://docs.google.com/spreadsheets/d/1RxlbAcUtrf8RFC1eOE_NqWbgzt
 ## Issues
 
 Plural data is broken in the library when importing from csv, and I was too lazy to debug, so there's no plural support currently. Notes on how to implement are in the source file.
+
+#CSV Dictionary
+The following in descriptions will be replaced with the appropriate symbol or value
+
+key: 
+#: replace # with an a positive int
+Text: Replace with Text of your choice
+
+Special Symbols or Text:
+[coin]
+[gold]
+[attack]
+[health]
+[capacity]
+[armor]
+[ember]
+[x]
+[enhance]
+[resolve]
+[harvest]
+[summon]
+[freeze]
+Data Access:
+[effect#] refers to the effect at Index, can be used to access data of effectState
+[effect#.power]: get the ParamInt of Effect at Index
+[effect#.status#.power]: get the ParamInt of the Status at Index of the Effect at Index
+[effect#.upgrade.bonussize]:
+Text Tags:
+<b>Text</b>: Bolds Text
+<br>: Line Break
+
