@@ -37,6 +37,7 @@ CSV Template: https://docs.google.com/spreadsheets/d/1RxlbAcUtrf8RFC1eOE_NqWbgzt
 Plural data is broken in the library when importing from csv, and I was too lazy to debug, so there's no plural support currently. Notes on how to implement are in the source file.
 
 #CSV Dictionary
+
 The following in descriptions will be replaced with the appropriate symbol or value
 
 key: 
