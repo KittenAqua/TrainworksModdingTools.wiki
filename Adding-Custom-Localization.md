@@ -42,28 +42,49 @@ The following in descriptions will be replaced with the appropriate symbol or va
 
 key: 
 #: replace # with an a positive int
+
 Text: Replace with Text of your choice
 
 Special Symbols or Text:
 [coin]
+
 [gold]
+
 [attack]
+
 [health]
+
 [capacity]
+
 [armor]
+
 [ember]
+
 [x]
+
 [enhance]
+
 [resolve]
+
 [harvest]
+
 [summon]
+
 [freeze]
+
 Data Access:
+
 [effect#] refers to the effect at Index, can be used to access data of effectState
+
 [effect#.power]: get the ParamInt of Effect at Index
+
 [effect#.status#.power]: get the ParamInt of the Status at Index of the Effect at Index
+
 [effect#.upgrade.bonussize]:
+
 Text Tags:
+
 <b>Text</b>: Bolds Text
+
 <br>: Line Break
 
