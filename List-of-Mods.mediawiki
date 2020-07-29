@@ -45,6 +45,11 @@ A mod that makes you never random Melting Remnant.
 
 A mod that makes it possible to play any clan as primary and secondary at the same time.
 
+== Mutator Progress ==
+[https://github.com/erasels/Mutator-Progress/releases/tag/0.0.1 Download]
+
+Allows clan experience to be gained when playing with mutators active.
+
 = External Tools =
 == BepInEx Log Provider ==
 [https://github.com/harbingerofme/MonsterTrainmods/releases Download]
