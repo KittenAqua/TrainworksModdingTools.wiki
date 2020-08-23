@@ -20,9 +20,9 @@ Example:
 [HarmonyPatch(typeof(TooltipGenerator), nameof(TooltipGenerator.GetRelicTooltips))]
 class TooltipGenerator_GetRelicTooltips_Patch
 {
-	static void Postfix()
-	{
-	}
+    static void Postfix()
+    {
+    }
 }
 ```
 
@@ -46,10 +46,10 @@ The following example patch will add a tooltip to all relics.
 [HarmonyPatch(typeof(TooltipGenerator), nameof(TooltipGenerator.GetRelicTooltips))]
 class TooltipGenerator_GetRelicTooltips_Patch
 {
-	static void Postfix(ref List<TooltipContent> tooltips)
-	{
-		tooltips.Add(new TooltipContent("Testi", "Moddy mod tooltip", TooltipDesigner.TooltipDesignType.Default));
-	}
+    static void Postfix(ref List<TooltipContent> tooltips)
+    {
+        tooltips.Add(new TooltipContent("Testi", "Moddy mod tooltip", TooltipDesigner.TooltipDesignType.Default));
+    }
 }
 ```
 
@@ -90,9 +90,9 @@ We're going to patch the `GetCardsForClass()` method in the `CardPoolHelper` cla
 [HarmonyPatch(new Type[] { typeof(CardPool), typeof(ClassData), typeof(CollectableRarity), typeof(CardPoolHelper.RarityCondition), typeof(bool) })]
 class NoFactionRestrictionPatch
 {
-	static void Postfix()
+    static void Postfix()
     {
-	}
+    }
 }
 ```
 
@@ -116,16 +116,16 @@ The finished patch looks something like this:
 [HarmonyPatch(new Type[] { typeof(CardPool), typeof(ClassData), typeof(CollectableRarity), typeof(CardPoolHelper.RarityCondition), typeof(bool) })]
 class NoCardRestrictionsPatch
 {
-	static void Postfix(ref List<CardData> __result, ref CardPool cardPool)
-	{
-		List<CardData> list = new List<CardData>();
-		for (int i = 0; i < cardPool.GetNumCards(); i++)
-		{
-			CardData cardAtIndex = cardPool.GetCardAtIndex(i);
-			list.Add(cardAtIndex);
-		}
-		__result = list;
-	}
+    static void Postfix(ref List<CardData> __result, ref CardPool cardPool)
+    {
+        List<CardData> list = new List<CardData>();
+        for (int i = 0; i < cardPool.GetNumCards(); i++)
+        {
+            CardData cardAtIndex = cardPool.GetCardAtIndex(i);
+            list.Add(cardAtIndex);
+        }
+        __result = list;
+    }
 }
 ```
 
@@ -145,21 +145,21 @@ We actually need two patches to make this one work completely. The first one get
 [HarmonyPatch(typeof(MetagameSaveData), "HasDiscoveredCard", new Type[] { typeof(CardData) })]
 class ShowAllLogbookCardsPatch
 {
-	static bool Prefix(ref bool __result)
-	{
-		__result = true;
-		return false;
-	}
+    static bool Prefix(ref bool __result)
+    {
+        __result = true;
+        return false;
+    }
 }
 
 [HarmonyPatch(typeof(MetagameSaveData), "HasDiscoveredCard", new Type[] { typeof(string) })]
 class ShowAllLogbookCardsPatch2
 {
-	static bool Prefix(ref bool __result)
-	{
-		__result = true;
-		return false;
-	}
+    static bool Prefix(ref bool __result)
+    {
+        __result = true;
+        return false;
+    }
 }
 ```
 
