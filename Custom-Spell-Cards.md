@@ -49,7 +49,7 @@ new CardDataBuilder
 This is very long and intimidating, but it's actually extremely simple. Promise. Let's go through one field at a time:
 
 - `CardID`: The biggest gotcha here is that this **must be unique.** I recommend putting your mod GUID at the start of the ID. If you recall, we made constants for the GUID, name, and version when we first set up the project. This is the reason why.
-- `Name`: Whatever you want. Note that it'll be the same in all languages. If you want to do localization, you should set NameKey instead. Find details on usage in the custom localization tutorial.
+- `Name`: Whatever you want. Note that it'll be the same in all languages. If you want to do localization, you should set `NameKey` instead. Find details on usage in the custom localization tutorial.
 - `Description`: This is the card text, excluding traits like piercing (which add themselves). Note the `[effect0.power]`. This is how you get numbers to show up in your card description. Don't hardcode them! Get them from your effects instead. In this case, it'll get the power of the effect at index 0 in the card's effects list.
 - `Cost`: The ember cost. Pretty self-explanatory.
 - `Rarity`: Of particular note here is the Starter rarity. If a custom card is marked as starter rarity, it'll automatically be used for the clan's starter cards.
