@@ -55,7 +55,7 @@ Modifying damage is a bit more involved.  First, we need to reach into Frozen La
 
 Sometimes the game assets don't match the card's actual name. We need to know Frozen Lance's asset name. Go back to where we got `frozenLanceID` and hover over `VanillaCardIDs.FrozenLance`. It'll tell us that the asset name is in fact `StarterIceSpear`. Let's search for that in AssetStudio.
 
-Click it. Make sure to select the Managed folder at the prompt, and you should see Frozen Lance's card data on the right side. We're particularly interested in the effects. We see that `effects[0]` is the damage effect, and the amount of damage dealt is determined by the `parmInt` field. Now we can write the rest.
+Click it. Make sure to select the Managed folder at the prompt, and you should see Frozen Lance's card data on the right side. We're particularly interested in the effects. We see that `effects[0]` is the damage effect, and the amount of damage dealt is determined by the `paramInt` field. Now we can write the rest.
 
 First get the effect:
 
