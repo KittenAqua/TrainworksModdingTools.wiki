@@ -53,7 +53,7 @@ Open up Unity Hub and create a New 2D Unity Project using your version of choice
 
 Once your project has opened, we need to get to work on importing Spine for Unity. 
 
-Luckily, the Installation is quite easy: just download one of the packages at http://esotericsoftware.com/spine-unity-download, I personally recommend Spine 3.7 found under older versions as it is likely to be the version used by Monster Train. 
+Luckily, the Installation is quite easy: just download one of the packages at http://esotericsoftware.com/spine-unity-download, I personally recommend Spine 3.7 found under older versions as it is likely to be the version used by Monster Train. Versions 3.6 or earlier do not work and it is likely that future versions will not be compatible with Monster Train.
 
 Once you have the file, double click it and it should start installing into your open Unity Project.
 
