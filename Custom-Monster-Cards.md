@@ -1,9 +1,44 @@
 # Custom Monster Cards
 
-If you haven't yet, it's recommended that you at least read through the [Modifying an Existing Card](link) tutorial to familiarize yourself with how Monster Train handles cards.
+For many of you, this is probably the exciting part. In fact, it may be so exciting that you skipped right over [the previous tutorial about spell cards.](https://github.com/KittenAqua/MonsterTrainModdingAPI/wiki/Custom-Spell-Cards) Don't do that. Monster cards are actually just spell cards that summon monsters, and I'm not going to repeat things that were already covered there, so go back and read it over.
 
-In this tutorial, we'll be creating several spell cards of increasing complexity. For now we'll add them to Stygian. Once we finish the custom clan tutorial, we'll move them into that clan instead.
+Once you've done that, you can move onto the next section where we'll discuss our first monster card, a true classic.
 
-## Not Horn Break
+## Blue-Eyes White Dragon
 
-The first spell we're going to make is Not Horn Break. It's a card that deals 5 damage and has the Piercing trait. It will also use fully custom (non-animated) art.
+Download the card art [here,](https://i.postimg.cc/18t1n9k9/blueeyes.png) then download the monster art [here.](https://i.postimg.cc/5XRd8hJ8/blueeyes-character.png) They're both static images. Animated characters are much more complicated, so they're covered in their own dedicated tutorial.
+
+```
+new CardDataBuilder
+{
+    CardID = ID,
+    Name = "Blue-Eyes White Dragon",
+    Cost = 3,
+    CardType = CardType.Monster,
+    Rarity = CollectableRarity.Rare,
+    TargetsRoom = true,
+    Targetless = false,
+    AssetPath = "assets/blueeyes.png",
+    ClanID = "TestMod_TestClan",
+    CardPoolIDs = new List<string> { VanillaCardPoolIDs.UnitsAllBanner },
+    EffectBuilders = new List<CardEffectDataBuilder>
+    {
+        new CardEffectDataBuilder
+        {
+            EffectStateName = "CardEffectSpawnMonster",
+            TargetMode = TargetMode.DropTargetCharacter,
+            ParamCharacterDataBuilder = new CharacterDataBuilder
+            {
+                CharacterID = "TestMod_Character_BlueEyes",
+                Name = "Blue-Eyes White Dragon",
+                Size = 5,
+                Health = 2500,
+                AttackDamage = 3000,
+                AssetPath = "assets/blueeyes_character.png"
+            }
+        }
+    }
+}.BuildAndRegister();
+```
+
+- 
