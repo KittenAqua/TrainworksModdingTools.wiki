@@ -19,7 +19,7 @@ new CardDataBuilder
     TargetsRoom = true,
     Targetless = false,
     AssetPath = "assets/blueeyes.png",
-    ClanID = "TestMod_TestClan",
+    ClanID = VanillaClanIDs.Stygian,
     CardPoolIDs = new List<string> { VanillaCardPoolIDs.UnitsAllBanner },
     EffectBuilders = new List<CardEffectDataBuilder>
     {
@@ -29,7 +29,7 @@ new CardDataBuilder
             TargetMode = TargetMode.DropTargetCharacter,
             ParamCharacterDataBuilder = new CharacterDataBuilder
             {
-                CharacterID = "TestMod_Character_BlueEyes",
+                CharacterID = TestPlugin.GUID + "_BlueEyesCharacter",
                 Name = "Blue-Eyes White Dragon",
                 Size = 5,
                 Health = 2500,
@@ -41,4 +41,18 @@ new CardDataBuilder
 }.BuildAndRegister();
 ```
 
-- 
+Much of what's here is either the same as it was for spell cards or fairly self-explanatory.
+
+- `CardType`: If you want this to be a monster card, you have to set this to `CardType.Monster`. Don't forget!
+- `CardPoolIDs`: Unlike spell cards which are usually just stuffed into the MegaPool, monsters go into banner pools. For now we'll put it into the UnitsAllBanner pool, but normally you'd put it into your clan's banner pool.
+- `EffectStateName`: Notice how this is CardEffectSpawnMonster. All monster cards have this effect in common.
+- `TargetMode`: Again, all monster cards will use DropTargetCharacter.
+- `ParamCharacterDataBuilder`: This is the actual character data that the monster card will summon. If you'd rather you can make the character first in a separate step then set `ParamCharacterData` directly instead.
+- `CharacterID`: As with CardID, this must be unique.
+- `Name`: As with the card, setting the Name field will set it for all languages. If you want your mod to support localization, you'll want to use NameKey, which is covered in the custom localization tutorial.
+- `Size`: The capacity you need available in the room you want to summon the monster in.
+- `Health`: Its health stat.
+- `AttackDamage`: Its attack stat.
+- `AssetPath`: As with cards, this should be the path relative to your plugin dll. This will be the monster's art (which is distinct from the card's art, which we used up above).
+
+Add the card to your starting deck and hop ingame to ensure that it works as expected. Congratulations! You've made your first monster card. It's agonizingly boring, so let's make another one with a bit more spice to it.
