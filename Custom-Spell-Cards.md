@@ -90,7 +90,7 @@ This will add the card to the starting deck for easy testing.
 
 Our next card will be named "Give Everyone Armor." This spell has the wholly unique effect of giving everyone on the current floor 2 Armor. It serves as an introduction to creating cards that apply status effects.
 
-Download the fully custom card art from here: https://i.postimg.cc/7Z2Pnf8z/giveeveryonearmor.png
+Download the fully custom card art from [here.](https://i.postimg.cc/7Z2Pnf8z/giveeveryonearmor.png)
 
 If you read through the [Modifying an Existing Card](https://github.com/KittenAqua/MonsterTrainModdingAPI/wiki/Modifying-an-Existing-Card) tutorial, you may remember how annoying it was to add Frostbite to an existing card. That's because we had to do it from scratch, without many of the nice facilities the framework provides. This time it'll be much more pleasant. As before, we'll jump right into the finished product:
 
@@ -116,7 +116,7 @@ new CardDataBuilder
             TargetTeamType = Team.Type.Monsters | Team.Type.Heroes,
             ParamStatusEffects = new StatusEffectStackData[]
             {
-                new StatusEffectStackData()
+                new StatusEffectStackData
                 {
                     statusId = VanillaStatusEffectIDs.Armor,
                     count = 2
@@ -138,4 +138,47 @@ You'll note that not much is different from Not Horn Break. Let's discuss the th
 
 Add it to your starter deck to make sure it works, then move on to the last card of this tutorial!
 
-## Last Card
+## Play Other Cards
+
+For this tutorial's magnum opus, we shall create the ominously-named-but-otherwise-innocent "Play Other Cards." For the low, low cost of 0 energy, you can give one of your monsters +3 attack *per card played this turn.* It serves as an introduction to scaling effects.
+
+As usual, download the art from [here](https://i.postimg.cc/CLnv4fJS/playothercards.png), then gaze upon the code below.
+
+```
+new CardDataBuilder
+{
+    CardID = TestPlugin.GUID + "_PlayOtherCards",
+    Name = "Play Other Cards",
+    Description = "Give a friendly unit +<nobr>{[trait0.power]}<sprite name=\"Attack\"></nobr> for each card played this turn.",
+    Cost = 0,
+    Rarity = CollectableRarity.Rare,
+    TargetsRoom = true,
+    Targetless = false,
+    ClanID = VanillaClanIDs.Stygian,
+    AssetPath = "assets/playothercards.png",
+    CardPoolIDs = new List<string> { VanillaCardPoolIDs.MegaPool },
+    TraitBuilders = new List<CardTraitDataBuilder>
+    {
+        new CardTraitDataBuilder
+        {
+            TraitStateName = VanillaCardTraitTypes.CardTraitScalingBuffDamage.AssemblyQualifiedName,
+            ParamTrackedValue = CardStatistics.TrackedValueType.AnyCardPlayed,
+            ParamInt = 3,
+            ParamTeamType = Team.Type.Monsters
+        }
+    },
+    EffectBuilders = new List<CardEffectDataBuilder>
+    {
+        new CardEffectDataBuilder
+        {
+            EffectStateType = VanillaCardEffectTypes.CardEffectBuffDamage,
+            TargetMode = TargetMode.DropTargetCharacter,
+            TargetTeamType = Team.Type.Monsters
+        }
+    }
+}.BuildAndRegister();
+```
+
+This card uses both traits *and* effects! This is generally how the game handles variable effects. Let's go over the things that changed:
+
+- 
