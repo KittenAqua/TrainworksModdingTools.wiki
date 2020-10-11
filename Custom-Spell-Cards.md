@@ -10,7 +10,7 @@ The first spell we're going to make is Not Horn Break. It's a card that deals 5 
 
 If you don't have them already, make sure to add using statements for `MonsterTrainModdingAPI.Builders` and `MonsterTrainModdingAPI.Constants`.
 
-Let's set up the art now. Navigate to your plugin's folder (the one your dll gets copied to when you build), and create an "assets" folder in it. Then we need art to put in there. Fortunately for you, I've already taken the liberty of preparing some for us. No need to thank me. Download [this image](link) and save it there.
+Let's set up the art now. Navigate to your plugin's folder (the one your dll gets copied to when you build), and create an "assets" folder in it. Then we need art to put in there. Fortunately for you, I've already taken the liberty of preparing some for us. No need to thank me. Download [this image](https://i.postimg.cc/7LvDPtyp/nothornbreak.png) and save it there.
 
 That's not the only thing I've prepared for us, though! Going through this line-by-line's a bit hard to follow, so I'm just gonna drop the whole darn card on you, and explain it after. Here:
 
@@ -67,10 +67,10 @@ Once all the appropriate fields are set, we need to do two things:
 
 You could do these two steps separately, but since doing them together is so common, builders that need to register content provide a `BuildAndRegister()` method that saves you the trouble.
 
-If you haven't already, take a look at the [Using Harmony](link) tutorial. The last patch in it shows all cards in the logbook, which is convenient for testing.
+If you haven't already, take a look at the [Using Harmony](https://github.com/KittenAqua/MonsterTrainModdingAPI/wiki/Using-Harmony) tutorial. The last patch in it shows all cards in the logbook, which is convenient for testing.  
 If you boot up the game, go to the logbook, and search for Not Horn Break, you should see it doing exactly what we expect it to. If not, check the log for errors, and read over the previous steps again to make sure you've done everything properly. If you can't figure it out, ask in [the modding Discord](link) and we can help.
 
-Now, this raises the question: how can I test to make sure my card works? Easiest way's with a Harmony patch.
+Now, this raises the question: how can I test to make sure my card works? Easiest way's with another Harmony patch.
 
 ```
 [HarmonyPatch(typeof(SaveManager), "SetupRun")]
