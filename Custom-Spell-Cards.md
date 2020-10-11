@@ -85,3 +85,46 @@ class AddCardToStartingDeckPatch
 ```
 
 This will add the card to the starting deck for easy testing.
+
+## Give Everyone Armor
+
+Our next card will be named "Give Everyone Armor." This spell has the wholly unique effect of giving everyone on the current floor 2 Armor. It serves as an introduction to creating cards that apply status effects.
+
+If you read through the [Modifying an Existing Card](https://github.com/KittenAqua/MonsterTrainModdingAPI/wiki/Modifying-an-Existing-Card) tutorial, you may remember how annoying it was to add Frostbite to an existing card. That's because we had to do it from scratch, without many of the nice facilities the framework provides. This time it'll be much more pleasant. As before, we'll jump right into the finished product:
+
+```
+new CardDataBuilder
+{
+    CardID = TestPlugin.GUID + "_GiveEveryoneArmor",
+    Name = "Give Everyone Armor",
+    Description = "Give everyone <nobr><b>Armor</b> <b>{[effect0.status0.power]}</b></nobr>.",
+    Cost = 0,
+    Rarity = CollectableRarity.Uncommon,
+    TargetsRoom = true,
+    Targetless = true,
+    ClanID = VanillaClanIDs.Stygian,
+    AssetPath = "assets/giveeveryonearmor.png",
+    CardPoolIDs = new List<string> { VanillaCardPoolIDs.MegaPool },
+    EffectBuilders = new List<CardEffectDataBuilder>
+    {
+        new CardEffectDataBuilder
+        {
+            EffectStateType = VanillaCardEffectTypes.CardEffectAddStatusEffect,
+            TargetMode = TargetMode.Room,
+            TargetTeamType = Team.Type.Monsters | Team.Type.Heroes,
+            ParamStatusEffects = new StatusEffectStackData[]
+            {
+                new StatusEffectStackData()
+                {
+                    statusId = VanillaStatusEffectIDs.Armor,
+                    count = 2
+                }
+            }
+        }
+    }
+}.BuildAndRegister();
+```
+
+You'll note that not much is different from Not Horn Break. Let's discuss the things that are:
+
+- 
