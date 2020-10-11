@@ -41,6 +41,6 @@ The `Initialize()` method will be called automatically once the modding framewor
 
 Run the game. Check the logs to confirm that both your plugin and the modding framework are being loaded. Then move on to the next tutorial, where we'll discuss actually making use of it. Even if you have no interest in modifying existing cards, I recommend reading through it, since it'll familiarize you somewhat with the way Monster Train constructs its cards.
 
-By the way, you can move the Harmony initialization stuff into the `Initialize()` method and delete `Awake()` now if you'd like. Or, if you're not using any Harmony patches, you can just delete the Harmony stuff entirely.
+By the way, you can move the Harmony initialization stuff into the `Initialize()` method and delete `Awake()` now if you'd like. Even if you're not using any Harmony patches right now I'd recommend keeping it around, since Harmony patches are very versatile and make testing much, much easier. You can remove it from your release build if you're still not using any by then.
 
-Next: Modifying an Existing Card
+Next: [Modifying an Existing Card](https://github.com/KittenAqua/MonsterTrainModdingAPI/wiki/Modifying-an-Existing-Card)
