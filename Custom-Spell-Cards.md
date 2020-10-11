@@ -140,7 +140,7 @@ Add it to your starter deck to make sure it works, then move on to the last card
 
 ## Play Other Cards
 
-For this tutorial's magnum opus, we shall create the ominously-named-but-otherwise-innocent "Play Other Cards." For the low, low cost of 0 energy, you can give one of your monsters +3 attack *per card played this turn.* It serves as an introduction to scaling effects.
+For this tutorial's magnum opus, we shall create the ominously-named-but-otherwise-innocent "Play Other Cards." For the low, low cost of 2 energy, you can give one of your monsters +2 attack *per card played this battle.* It serves as an introduction to scaling effects.
 
 As usual, download the art from [here](https://i.postimg.cc/CLnv4fJS/playothercards.png), then gaze upon the code below.
 
@@ -149,8 +149,8 @@ new CardDataBuilder
 {
     CardID = TestPlugin.GUID + "_PlayOtherCards",
     Name = "Play Other Cards",
-    Description = "Give a friendly unit +<nobr>{[trait0.power]}<sprite name=\"Attack\"></nobr> for each card played this turn.",
-    Cost = 0,
+    Description = "Give a friendly unit +<nobr>{[trait0.power]}<sprite name=\"Attack\"></nobr> for each card played this battle.",
+    Cost = 2,
     Rarity = CollectableRarity.Rare,
     TargetsRoom = true,
     Targetless = false,
@@ -163,7 +163,8 @@ new CardDataBuilder
         {
             TraitStateName = VanillaCardTraitTypes.CardTraitScalingBuffDamage.AssemblyQualifiedName,
             ParamTrackedValue = CardStatistics.TrackedValueType.AnyCardPlayed,
-            ParamInt = 3,
+            ParamEntryDuration = CardStatistics.EntryDuration.ThisBattle,
+            ParamInt = 1,
             ParamTeamType = Team.Type.Monsters
         }
     },
@@ -179,6 +180,15 @@ new CardDataBuilder
 }.BuildAndRegister();
 ```
 
-This card uses both traits *and* effects! This is generally how the game handles variable effects. Let's go over the things that changed:
+This sort of scheme is generally how the game handles variable effects. Let's go over the things that changed:
 
-- 
+- `Description`: You know how some cards have sprites in their descriptions, like for, say, the attack symbol? This is how it's done.
+- `TraitBuilders`: Now's a good time to point out that any builders nested inside of another builder will build automatically when the outermost one is built. That's why we didn't have to worry about calling `Build()` on the EffectBuilder from Give Everyone Armor, and also why we don't have to do it here.
+- `ParamTrackedValue`: This is the variable the card will use to scale its effect. If you want to use one that doesn't already exist in vanilla, you'll have to implement it yourself (which is not straightforward and will be covered in a future tutorial). In this case we use AnyCardPlayed, which you may be shocked to hear triggers any time a card is played.
+- `ParamEntryDuration`: How long the value should be tracked for. This is where you put whether you want it to count cards played this turn or this battle. We want this battle.
+- `ParamInt`: The purpose of this field, as with effects, varies by trait type. In this case it's how much damage the card gains when its trigger is triggered.
+- `EffectStateType`: You'll note that the effect's type, CardEffectBuffDamage, is very similar to the trait's type, CardTraitScalingBuffDamage. This is important.
+
+Add it to your starting deck, hop into a battle, play other cards, and notice how the card gradually ramps up in damage.
+
+Next: [Custom Monster Cards](https://github.com/KittenAqua/MonsterTrainModdingAPI/wiki/Custom-Monster-Cards)
