@@ -1,6 +1,8 @@
 # Using Harmony
 
-If you're trying to do things that haven't been done before, you'll probably want to use Harmony.
+If this tutorial spooks you a bit, know that not everything is this hard; Harmony is only used to do things that the API does not provide an easier way to do. Adding new cards, clans, and the like is much less confusing than this. If you have a difficult time wrapping your head around Harmony, jump ahead to the next tutorial and come back some other time when you've got a better grasp on things.
+
+If you're trying to do things that have never been done before, this is the tutorial for you.
 
 Not every mod wants or needs to depend on the API. Even if yours does, the API can only do so much; for things outside the scope of the API, there's Harmony. It allows for patching nearly any method the original game provides.
 
@@ -53,7 +55,7 @@ class TooltipGenerator_GetRelicTooltips_Patch
 }
 ```
 
-Note the `ref List<TooltipContent> tooltips`. The original method, `GetRelicTooltips()` in the `TooltipGenerator` class takes a `List<TooltipContent tooltips` as an argument. Since the name and type in the Postfix method match exactly, Harmony reaches in and grabs it for us.
+Note the `ref List<TooltipContent> tooltips`. The original method, `GetRelicTooltips()` in the `TooltipGenerator` class, takes a `List<TooltipContent> tooltips` as an argument. Since the name and type in the Postfix method match exactly, Harmony reaches in and grabs it for us.
 
 If you tried to run this patch, it wouldn't do anything. This is because we haven't told Harmony to execute our patches yet. Go back to your plugin class (the one marked with the BepInEx annotations). Add the following method:
 
@@ -69,11 +71,11 @@ If you're familiar with Unity, you'll probably recognize this. It does the same 
 Add the following code to the `Awake()` method:
 
 ```
-var harmony = new Harmony("plugin_GUID");
+var harmony = new Harmony(GUID);
 harmony.PatchAll();
 ```
 
-Substitute "plugin_GUID" with your plugin's GUID.
+Recall that we made a constant for the plugin GUID earlier. This is the first instance of it being useful.
 
 Harmony will hunt through your dll, find all Harmony patches, and apply them. Build the project, run the game, and hover over any relic. It should have a new tooltip.
 
@@ -106,7 +108,7 @@ static void Postfix(ref List<CardData> __result, ref CardPool cardPool)
 }
 ```
 
-The `cardPool` argument is just like the `tooltips` argument from the previous example; it's an argument to the original method.
+The `cardPool` argument is just like the `tooltips` argument from the previous example; it's an argument to the original method.  
 Note the `__result` argument. This is the return value of the method. The original method returns a list of all cards in the pool meeting the necessary faction restriction, rarity restriction, etc. What we want to do with this patch is return a list of all cards in the card pool, regardless of faction or rarity.
 
 The finished patch looks something like this:
@@ -168,4 +170,4 @@ The patch itself is pretty simple. It just returns true, always.
 If you have some cards that are still locked , you can load up the Logbook and they should be visible now.
 Most of the example code in these tutorials is pretty useless by design, but this is actually a nice patch to have around, since it makes testing modded cards much easier-- without it, they'll show up as being "undiscovered" in the Logbook.
 
-Next: Using the Modding Framework
+Next: [Using the Modding Framework](https://github.com/KittenAqua/MonsterTrainModdingAPI/wiki/Using-the-Modding-Framework)
