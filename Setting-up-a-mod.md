@@ -80,4 +80,4 @@ public class TestPlugin : BaseUnityPlugin
 
 Confirm that this builds, then launch the game and confirm that it is detecting and loading your plugin; if it is, it'll say so in the console or log.
 
-Next: Modding Tools
+Next: (Modding Tools)[https://github.com/KittenAqua/MonsterTrainModdingAPI/wiki/Modding-Tools]
