@@ -1,6 +1,6 @@
 # Modifying an Existing Card
 
-Modifying existing content isn't as straightforward as adding new content, but understanding how it works will make it easier to add your own cards later on.
+Surprisingly, modifying existing content is actually *more difficult* than adding new content, but understanding how it works will make it easier to add your own cards later on.
 
 First, a quick primer: Monster Train has `CardData` and `CardState`. Think of Data as the template for the card and State as the instance. There can be many States (you can have five Frozen Lances in your deck), but each card will only ever have *one* Data. We want to modify the Data for Frozen Lance so that we can apply only one change, and all Frozen Lance cards that are ever created will parrot it.
 
@@ -14,7 +14,7 @@ private void ModifyFrozenLance()
 
 ## Getting the CardData
 
-The first thing we need to do is find the FrozenLance CardData. Add a new using statement for `MonsterTrainModdingAPI.Managers`. Instead of using Harmony to fetch it, we'll make the framework do it, instead.
+The first thing we need to do is find the FrozenLance CardData. Add a new using statement for `MonsterTrainModdingAPI.Managers`. Instead of using Harmony to fetch it, we'll make the framework do it.
 
 First we need to get Frozen Lance's ID. You could find this in game or via AssetStudio, but the API defines a number of constants for us, so we'll use those instead. Add another using statement for `MonsterTrainModdingAPI.Constants`.
 
@@ -31,7 +31,7 @@ By far the most annoying thing about modifying existing cards is how just about 
 With that out of the way, let's talk goals. We want to do three things:
 
 - Add Piercing to Frozen Lance
-- Change its damage to 4967
+- Change its damage to 12
 - Make it apply 327 Frostbite on hit
 
 Let's get started.
@@ -47,7 +47,7 @@ piercingTrait.Setup(piercingTraitName);
 frozenLanceData.GetTraits().Add(piercingTrait);
 ```
 
-Piercing is nice because it doesn't require reflection to make. It's nice and easy.
+Piercing is nice because it doesn't require reflection to make. Other traits can be a bit tougher, but once we cover the basics of using Harmony to set private fields, they will be plenty doable.
 
 ## Modifying damage
 
@@ -63,9 +63,9 @@ First get the effect:
 
 Unfortunately, `paramInt` is a private field, like just about everything in Monster Train. It has a getter but no setter, so to change it we need to use some sort of reflection. As discussed before, we'll be using Harmony's Traverse.
 
-`Traverse.Create(frozenLanceDamageEffect).Field("paramInt").SetValue(4967);`
+`Traverse.Create(frozenLanceDamageEffect).Field("paramInt").SetValue(12);`
 
-Now Frozen Lance deals 4967 damage. Not a whole lot's gonna survive that!
+Now Frozen Lance deals 12 damage. You'll note that the card text has already updated to match, as it did with Piercing.
 
 ## Adding Frostbite
 
@@ -87,7 +87,7 @@ The effect data has one string array that can be empty, but not null, or the gam
 
 `Traverse.Create(frostbiteEffect).Field("targetModeStatusEffectsFilter").SetValue(new string[0]);`
 
-That's the effect sorted out. Now we can make the *status* effect, which is an entirely distinct concept. No reflection needed for status effects; they're a rare example of public fields in the Monster Train codebase. We need to set the ID to frostbite's ID (fun fact: the ID is "poison" in the code), and the count to the number of stacks we want to inflict.
+That's the effect sorted out. Now we can make the *status* effect, which is an entirely distinct concept. No reflection needed for status effects; they're a rare example of public fields in the Monster Train codebase. We need to set the ID to frostbite's ID (fun fact: the ID is "poison" in the code, though the framework hides this), and the count to the number of stacks we want to inflict.
 
 ```
 StatusEffectStackData frostbiteStatus = new StatusEffectStackData();
@@ -106,10 +106,10 @@ And lastly, we need to add this entire effect to the Frozen Lance CardData's eff
 
 `frozenLanceData.GetEffects().Add(frostbiteEffect);`
 
-If you boot up the game, you'll notice that Frozen Lance pierces, deals 4967 damage, and inflicts 327 frostbite. But, strangely enough, the frostbite isn't in the description. Descriptions are explained more in the custom localization tutorial, but the short version:
+If you boot up the game, you'll notice that Frozen Lance pierces, deals 12 damage, and inflicts 327 frostbite. But, strangely enough, the frostbite isn't in the description. Descriptions are explained more in the custom localization tutorial, but the short version:
 
 - Traits add themselves to card text.
 - Effects do not; they are displayed as part of the card's description, which is stored in the game assets.
 - To modify the card's description, we would have to either write a Harmony patch or replace it entirely. In the custom localization tutorial, we will replace it entirely.
 
-Next: Custom Spell Cards
+Next: [Custom Spell Cards](https://github.com/KittenAqua/MonsterTrainModdingAPI/wiki/Custom-Spell-Cards)
