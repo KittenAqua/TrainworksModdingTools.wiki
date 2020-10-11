@@ -48,7 +48,7 @@ public class TestPlugin : BaseUnityPlugin
 }
 ```
 
-3. Add a few constants to the class. These are going to be useful (much) later.
+3. Add a few constants to the class. These are going to be useful (much) later. The ones below are examples; change them for your mod!
 
 ```
 public const string GUID = "com.name.package.generic";
@@ -56,7 +56,7 @@ public const string NAME = "Test Plugin";
 public const string VERSION = "0.1.0";
 ```
 
-Note that the GUID must be unique, and if moer than one plugin with the same GUID is found, only the highest version will be used.
+Note that the GUID must be unique, and if more than one plugin with the same GUID is found, only the highest version will be used.
 
 3. Add the following annotations before your class declaration:
 
@@ -64,13 +64,19 @@ Note that the GUID must be unique, and if moer than one plugin with the same GUI
 - `[BepInProcess("MonsterTrain.exe")]` <-- The main MonsterTrain executable
 - `[BepInProcess("MtLinkHandler.exe")]` <-- For when the game is opened from a link
 
-Example:
+Full example:
 
-`
-[BepInPlugin("com.name.package.generic", "Test Plugin", "0.1.0")]
+```
+[BepInPlugin(GUID, NAME, VERSION)]
 [BepInProcess("MonsterTrain.exe")]
 [BepInProcess("MtLinkHandler.exe")]
-`
+public class TestPlugin : BaseUnityPlugin
+{
+    public const string GUID = "com.name.package.generic";
+    public const string NAME = "Test Plugin";
+    public const string VERSION = "0.1.0";
+}
+```
 
 Confirm that this builds, then launch the game and confirm that it is detecting and loading your plugin; if it is, it'll say so in the console or log.
 
