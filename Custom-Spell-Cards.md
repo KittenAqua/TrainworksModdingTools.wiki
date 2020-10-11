@@ -78,8 +78,8 @@ class AddCardToStartingDeckPatch
 {
     static void Postfix(ref SaveManager __instance)
     {
-        var data = TestPlugin.GUID + "_NotHornBreak";
-        __instance.AddCardToDeck(CustomCardManager.GetCardDataByID(data));
+        var id = TestPlugin.GUID + "_NotHornBreak";
+        __instance.AddCardToDeck(CustomCardManager.GetCardDataByID(id));
     }
 }
 ```
@@ -89,6 +89,8 @@ This will add the card to the starting deck for easy testing.
 ## Give Everyone Armor
 
 Our next card will be named "Give Everyone Armor." This spell has the wholly unique effect of giving everyone on the current floor 2 Armor. It serves as an introduction to creating cards that apply status effects.
+
+Download the fully custom card art from here: https://i.postimg.cc/7Z2Pnf8z/giveeveryonearmor.png
 
 If you read through the [Modifying an Existing Card](https://github.com/KittenAqua/MonsterTrainModdingAPI/wiki/Modifying-an-Existing-Card) tutorial, you may remember how annoying it was to add Frostbite to an existing card. That's because we had to do it from scratch, without many of the nice facilities the framework provides. This time it'll be much more pleasant. As before, we'll jump right into the finished product:
 
@@ -127,4 +129,13 @@ new CardDataBuilder
 
 You'll note that not much is different from Not Horn Break. Let's discuss the things that are:
 
-- 
+- `Description`: How did I figure out what to put here? I used an existing Armor card as a base. I looked up Alloy's `overrideDescriptionKey` in AssetStudio and printed it to the console: `Debug.Log(I2.Loc.LocalizationManager.GetTranslation("CardData_overrideDescriptionKey-26e01e44a11eff46-42c94d44efd339b4ba1b341db632ece6-v2"));`  At that point all I had to do was lightly rearrange it to fit the new card. If you're ever stumped as to how the base game created a given description, that's a good way to figure it out.
+- `Targetless`: This card does not target anything specific, so it is targetless. If you're not sure what you should've put here (I wasn't), again, just reference an existing card. I looked up Inferno.
+- `EffectStateType`: This is no different from when we put CardEffectDamage, but I'm calling attention to it regardless because I'd like to point out the obvious in how general this effect type is. All status effects use this same type.
+- `TargetMode`: It targets the entire room, so it uses `TargetMode.Room`. Very sensible but not necessarily easy to find on your own. There are a lot of different TargetModes-- how did I even know `TargetMode.Room` was a thing that existed? I didn't. I just copied Inferno. :) Again, when you're not sure how to build a card, AssetStudio is your best friend.
+- `TargetTeamType`: Minor gotcha here. This card can target both monsters *and* heroes, so you might assume that you want to use the AND operator here, but not so! Think of it this way: if a unit is either a monster *or* a hero, this card will target it. Using AND would tell the game to only target units that are both monsters AND heroes, which is equivalent to "none" (an actual TargetTeamType that sees use ingame).
+- `ParamStatusEffects`: Like ParamInt from Not Horn Break, except for status effects. EffectDataBuilders have tons and tons of param fields. Different effects make use of different ones. In this case we have no use for ParamInt, but we do want to tell AddStatusEffect which status effect to add, so we do that here.
+
+Add it to your starter deck to make sure it works, then move on to the last card of this tutorial!
+
+## Last Card
