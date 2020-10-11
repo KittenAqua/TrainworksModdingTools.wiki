@@ -22,12 +22,12 @@ And lastly, if you plan on making use of the Monster Train Modding API, referenc
 
 - MonsterTrainModdingAPI.dll
 
-Select all referenced dlls. Right click -> set Copy Local to "No" - this will prevent Visual Studio from copying the referenced dlls to your mod folder.
+Select all referenced dlls. Right click -> set Copy Local to "No" - this will prevent Visual Studio from copying the referenced dlls to your mod folder. If you do not do this, you will duplicate the referenced dlls for absolutely no reason. Though it won't actively break anythign, it will take up more hard drive space.
 
 Now we want to make it so that building the project will automatically place the dll in the workshop folder, so it doesn't need to be copied over manually every time you rebuild.
 Unfortunately Visual Studio is slightly unkind to netstandard projects, so we'll need to edit the .csproj file manually.
 Open the .csproj in your preferred text editor.
-Find `<OutputPath>` and change it to `<OutDir>`. Inside the tag, change the path so it builds to a subfolder of the Monster Train workshop directory. Something like ``C:\Program Files (x86)\Steam\steamapps\workshop\content\1102190\MyMod\plugins`. Note that you need to have a `plugins` folder, or the modloader won't acknowledge your mod.
+Find `<OutputPath>` and change it to `<OutDir>`. Inside the tag, change the path so it builds to a subfolder of the Monster Train workshop directory. Something like `C:\Program Files (x86)\Steam\steamapps\workshop\content\1102190\MyMod\plugins`. Note that you need to have a `plugins` folder, or the modloader won't acknowledge your mod.
 
 Build the project, navigate to that folder, and confirm that everything looks like it should.
 
