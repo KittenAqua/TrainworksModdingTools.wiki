@@ -42,7 +42,7 @@ new CardDataBuilder
         {
             TraitStateType = VanillaCardTraitTypes.CardTraitIgnoreArmor
         }
-    },
+    }
 }.BuildAndRegister();
 ```
 
