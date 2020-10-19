@@ -165,7 +165,7 @@ As with the previous example, we'll start with the character data.
 ```
 var appleMorselCharacter = new CharacterDataBuilder
 {
-    CharacterID = CharID,
+    CharacterID = TestPlugin.GUID + "_AppleMorselCharacter",
     Name = "Apple Morsel",
     Size = 1,
     Health = 1,
@@ -217,7 +217,7 @@ Despite this character being completely different from the last two, there's not
 ```
 new CardDataBuilder
 {
-    CardID = ID,
+    CardID = TestPlugin.GUID + "_AppleMorselCard",
     Name = "Apple Morsel",
     Cost = 0,
     CardType = CardType.Monster,
