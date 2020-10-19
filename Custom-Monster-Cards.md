@@ -209,6 +209,7 @@ var appleMorselCharacter = new CharacterDataBuilder
 ```
 
 - `SubtypeKeys`: This is the morsel subtype key. I found it in AssetStudio.
+- `PriorityDraw`: This defaults to true, which is what you'd want it to be for a banner unit since that's how the game knows to put it in one of your first few hands. Morsels aren't a priority draw so we set it to false here.
 - `Trigger`: For morsels it's OnEaten.
 - `Description`: We're using more than one effect in the description this time. `effect0` is the effect at index 0 and `effect1` is the effect at index 1 in the effects list.
 - `EffectBuilders`: The first effect here adds Rage 3 to the eater, and the second deals 5 damage.
