@@ -22,7 +22,7 @@ Relics, like cards and characters and any other form of content, are made using 
 ```
 new CollectableRelicDataBuilder
 {
-    CollectableRelicID = ID,
+    CollectableRelicID = TestPlugin.GUID + "_WimpcicleRelic",
     Name = "Wimp-cicle",
     Description = "At the start of your turn, add a Train Steward to your hand",
     RelicPoolIDs = new List<string> { VanillaRelicPoolIDs.MegaRelicPool },
