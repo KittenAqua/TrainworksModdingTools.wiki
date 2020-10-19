@@ -162,6 +162,7 @@ Apple Morsel is a morsel in the same tier as Rubble Morsel. It's not very good a
 
 As with the previous example, we'll start with the character data.
 
+```
 var appleMorselCharacter = new CharacterDataBuilder
 {
     CharacterID = CharID,
@@ -204,6 +205,7 @@ var appleMorselCharacter = new CharacterDataBuilder
         }
     }
 };
+```
 
 - `SubtypeKeys`: This is the morsel subtype key. I found it in AssetStudio.
 - `Trigger`: For morsels it's OnEaten.
