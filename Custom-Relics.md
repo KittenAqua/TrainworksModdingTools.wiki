@@ -52,7 +52,7 @@ new CollectableRelicDataBuilder
 - `ParamInt`: Varies by relic effect type. For RelicEffectAddBattleCardToHand, this is the number of cards to add.
 - `ParamCardPool`: The card pool to choose cards from. Since our card pool only has Train Steward in it, it'll always choose Train Steward. If we made a pool of, for example, all the starter cards, it'd choose one of those at random instead.
 - `ParamTrigger`: When the relic effect fires. In this case it's "PreCombat", which is actually the start of your turn.
-- `ParamTargetMode`: Who the relic effect targets. Why Imp-cicle targets the unit in front is anyone's guess, but it does, and thus so d we.
+- `ParamTargetMode`: Who the relic effect targets. Why Imp-cicle targets the unit in front is anyone's guess, but it does, and thus so do we.
 - `Rarity`: This is actually kind of a terrible relic, so let's make everyone's day worse by having it be a common.
 
 If you wanted to you could set a clan ID to restrict the relic to that clan. Leaving it off (as we did here) makes it clanless.
