@@ -172,6 +172,7 @@ var appleMorselCharacter = new CharacterDataBuilder
     AttackDamage = 0,
     AssetPath = "assets/apple_morsel_character.png",
     SubtypeKeys = new List<string> { "SubtypesData_Snack" },
+    PriorityDraw = false,
     TriggerBuilders = new List<CharacterTriggerDataBuilder>
     {
         new CharacterTriggerDataBuilder
