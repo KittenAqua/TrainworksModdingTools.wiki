@@ -70,4 +70,4 @@ class AddRelicAtStartOfRunPatch
 }
 ```
 
-This will add the relic add the start of a new run, making it very easy to test.
+This will add the relic at the start of a new run, making it very easy to test.
