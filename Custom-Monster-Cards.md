@@ -1,6 +1,6 @@
 # Custom Monster Cards
 
-For many of you, this is probably the exciting part. In fact, it may be so exciting that you skipped right over [the previous tutorial about spell cards.](https://github.com/KittenAqua/MonsterTrainModdingAPI/wiki/Custom-Spell-Cards) Don't do that. Monster cards are actually just spell cards that summon monsters, and I'm not going to repeat things that were already covered there, so go back and read it over.
+For many of you, this is probably the exciting part. In fact, it may be so exciting that you skipped right over [the previous tutorial about spell cards.](https://github.com/KittenAqua/TrainworksModdingTools/wiki/Custom-Spell-Cards) Don't do that. Monster cards are actually just spell cards that summon monsters, and I'm not going to repeat things that were already covered there, so go back and read it over.
 
 Once you've done that, you can move onto the next section where we'll discuss our first monster card, a true classic.
 
@@ -252,4 +252,4 @@ new CardDataBuilder
 
 The big difference you'll notice here is in `CardPoolIDs`. Why, there are tons of them! This is how the game makes certain morsels more common than others. Every card in the card pool has the same chance of being rolled. How did the devs get around this? By adding the same card multiple times! In the main morsel pool, Rubble Morsel shows up ten times. In the starter card morsel pool it shows up four times. Apple Morsel copies the ratio. Notably, this makes other morsel cards much less likely to show up.
 
-Next: [Custom Relics](https://github.com/KittenAqua/MonsterTrainModdingAPI/wiki/Custom-Relics)
+Next: [Custom Relics](https://github.com/KittenAqua/TrainworksModdingTools/wiki/Custom-Relics)
