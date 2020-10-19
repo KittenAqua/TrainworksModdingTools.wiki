@@ -44,7 +44,7 @@ new CollectableRelicDataBuilder
 
 - `CollectableRelicID`: Must be unique.
 - `Name`: Whatever you want. As with the others, this will be the same across all languages. Use NameKey if you want localization support.
-- `Description`: Same as is was everywhere else.
+- `Description`: Same as it was everywhere else.
 - `RelicPoolIDs`: Like cards, relics go into pools. If you're making a regular relic, stuff it in the MegaRelicPool. It's the one the game uses for relic choices on the map and in the shop.
 - `IconPath`: Location of the relic art relative to your plugin's directory.
 - `EffectBuilders`: This is a list of RelicEffectDataBuilders. They're pretty much the same as regular EffectDataBuilders, but they use their own effect types.
