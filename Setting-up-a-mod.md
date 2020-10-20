@@ -60,7 +60,7 @@ Note that the GUID must be unique, and if more than one plugin with the same GUI
 
 3. Add the following annotations before your class declaration:
 
-- `[BepInPlugin(GUID, NAME, VERSION)]` <-- Specifies plugin metadata.
+- `[BepInPlugin(GUID, NAME, VERSION)]` <-- Specifies plugin metadata
 - `[BepInProcess("MonsterTrain.exe")]` <-- The main MonsterTrain executable
 - `[BepInProcess("MtLinkHandler.exe")]` <-- For when the game is opened from a link
 
