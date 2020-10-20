@@ -1,20 +1,20 @@
-# Using the Modding Framework
+# Using the Trainworks Modding Tools
 
-If all you want to do is add new cards and clans, you never even need to touch Harmony. The [Monster Train Modding API](https://github.com/KittenAqua/MonsterTrainModdingAPI) provides an easy way to add new content without jumping through hoops to get there. This tutorial will focus on setting up your project to use the framework, and future ones will discuss using its various features.
+If all you want to do is add new cards and clans, you never even need to touch Harmony. The [Monster Train Modding framework](https://github.com/KittenAqua/TrainworksModdingTools) provides an easy way to add new content without jumping through hoops to get there. This tutorial will focus on setting up your project to use the framework, and future ones will discuss using its various features.
 
 ## Referencing the Framework
 
-The first thing you'll want to do is install the API, if you haven't already. Get it from the Steam workshop.
+The first thing you'll want to do is install the framework, if you haven't already. Get it from the Steam workshop.
 
 Once it's done downloading, add its dll as a reference, the same way you added the Unity and BepInEx stuff when you first set up the project. Remember to set `Copy Local` to "No."
 
 ## Using the Framework
 
-The first thing you'll want to do is mark your plugin as depending on the framework. Add the following annotation to your plugin class, underneath the other ones: `[BepInDependency("api.modding.train.monster")]`
+The first thing you'll want to do is mark your plugin as depending on the framework. Add the following annotation to your plugin class, underneath the other ones: `[BepInDependency("tools.modding.trainworks")]`
 
 Then, you'll want to add a `using` statement to the top of your file:
 
-`using MonsterTrainModdingAPI.Interfaces;`
+`using Trainworks.Interfaces;`
 
 Have your plugin implement the `IInitializable` interface. All told, it'll probably end up looking something like this:
 
@@ -43,4 +43,4 @@ Run the game. Check the logs to confirm that both your plugin and the modding fr
 
 By the way, you can move the Harmony initialization stuff into the `Initialize()` method and delete `Awake()` now if you'd like. Even if you're not using any Harmony patches right now I'd recommend keeping it around, since Harmony patches are very versatile and make testing much, much easier. You can remove it from your release build if you're still not using any by then.
 
-Next: [Modifying an Existing Card](https://github.com/KittenAqua/MonsterTrainModdingAPI/wiki/Modifying-an-Existing-Card)
+Next: [Modifying an Existing Card](https://github.com/KittenAqua/TrainworksModdingTools/wiki/Modifying-an-Existing-Card)
