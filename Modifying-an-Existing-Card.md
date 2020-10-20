@@ -14,9 +14,9 @@ private void ModifyFrozenLance()
 
 ## Getting the CardData
 
-The first thing we need to do is find the FrozenLance CardData. Add a new using statement for `MonsterTrainModdingAPI.Managers`. Instead of using Harmony to fetch it, we'll make the framework do it.
+The first thing we need to do is find the FrozenLance CardData. Add a new using statement for `TrainworksModdingTools.Managers`. Instead of using Harmony to fetch it, we'll make the framework do it.
 
-First we need to get Frozen Lance's ID. You could find this in game or via AssetStudio, but the API defines a number of constants for us, so we'll use those instead. Add another using statement for `MonsterTrainModdingAPI.Constants`.
+First we need to get Frozen Lance's ID. You could find this in game or via AssetStudio, but the framework defines a number of constants for us, so we'll use those instead. Add another using statement for `TrainworksModdingTools.Constants`.
 
 To get the ID:
 `string frozenLanceID = VanillaCardIDs.FrozenLance;`
@@ -112,4 +112,4 @@ If you boot up the game, you'll notice that Frozen Lance pierces, deals 12 damag
 - Effects do not; they are displayed as part of the card's description, which is stored in the game assets.
 - To modify the card's description, we would have to either write a Harmony patch or replace it entirely. In the custom localization tutorial, we will replace it entirely.
 
-Next: [Custom Spell Cards](https://github.com/KittenAqua/MonsterTrainModdingAPI/wiki/Custom-Spell-Cards)
+Next: [Custom Spell Cards](https://github.com/KittenAqua/TrainworksModdingTools/wiki/Custom-Spell-Cards)
