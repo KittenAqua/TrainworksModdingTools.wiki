@@ -18,11 +18,11 @@ Also reference the following dlls from the modloader (most likely at the followi
 - BepInEx.dll
 - BepInEx.Harmony.dll
 
-And lastly, if you plan on making use of the Monster Train Modding API, reference its dll:
+And lastly, if you plan on making use of the Trainworks Modding Tools, reference its dll:
 
-- MonsterTrainModdingAPI.dll
+- TrainworksModdingTools.dll
 
-Select all referenced dlls. Right click -> set Copy Local to "No" - this will prevent Visual Studio from copying the referenced dlls to your mod folder. If you do not do this, you will duplicate the referenced dlls for absolutely no reason. Though it won't actively break anythign, it will take up more hard drive space.
+Select all referenced dlls. Right click -> set Copy Local to "No" - this will prevent Visual Studio from copying the referenced dlls to your mod folder. If you do not do this, you will duplicate the referenced dlls for absolutely no reason. Though it won't actively break anything, it will take up more hard drive space.
 
 Now we want to make it so that building the project will automatically place the dll in the workshop folder, so it doesn't need to be copied over manually every time you rebuild.
 Unfortunately Visual Studio is slightly unkind to netstandard projects, so we'll need to edit the .csproj file manually.
@@ -80,4 +80,4 @@ public class TestPlugin : BaseUnityPlugin
 
 Confirm that this builds, then launch the game and confirm that it is detecting and loading your plugin; if it is, it'll say so in the console or log.
 
-Next: [Modding Tools](https://github.com/KittenAqua/MonsterTrainModdingAPI/wiki/Modding-Tools)
+Next: [Modding Tools](https://github.com/KittenAqua/TrainworksModdingTools/wiki/Modding-Tools)
