@@ -32,4 +32,4 @@ The Runtime Unity Editor by ManlyMarco: https://github.com/ManlyMarco/RuntimeUni
 
 This is a BepInEx plugin. Install it as you would any other mod. Then, while in game, hit F12, and you should see a big, scary Unity GUI. This shows all the objects in the current scene. It's very convenient for both exploration and debugging.
 
-Next: [Using Harmony](https://github.com/KittenAqua/MonsterTrainModdingAPI/wiki/Using-Harmony)
+Next: [Using Harmony](https://github.com/KittenAqua/TrainworksModdingTools/wiki/Using-Harmony)
