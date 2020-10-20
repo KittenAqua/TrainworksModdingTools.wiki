@@ -55,7 +55,7 @@ new CollectableRelicDataBuilder
 - `ParamTargetMode`: Who the relic effect targets. Why Imp-cicle targets the unit in front is anyone's guess, but it does, and thus so do we.
 - `Rarity`: This is actually kind of a terrible relic, so let's make everyone's day worse by having it be a common.
 
-If you wanted to you could set a clan ID to restrict the relic to that clan. Leaving it off (as we did here) makes it clanless.
+If you wanted to, you could set a clan ID to restrict the relic to that clan. Leaving it off (as we did here) makes it clanless.
 
 How do we test a relic? If you have Harmony set up, you can use a Harmony patch very similar to `AddCardToStartingDeckPatch`. Here's the code:
 
