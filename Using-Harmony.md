@@ -1,10 +1,10 @@
 # Using Harmony
 
-If this tutorial spooks you a bit, know that not everything is this hard; Harmony is only used to do things that the API does not provide an easier way to do. Adding new cards, clans, and the like is much less confusing than this. If you have a difficult time wrapping your head around Harmony, jump ahead to the next tutorial and come back some other time when you've got a better grasp on things.
+If this tutorial spooks you a bit, know that not everything is this hard; Harmony is only used to do things that the framework does not provide an easier way to do. Adding new cards, clans, and the like is much less confusing than this. If you have a difficult time wrapping your head around Harmony, jump ahead to the next tutorial and come back some other time when you've got a better grasp on things.
 
 If you're trying to do things that have never been done before, this is the tutorial for you.
 
-Not every mod wants or needs to depend on the API. Even if yours does, the API can only do so much; for things outside the scope of the API, there's Harmony. It allows for patching nearly any method the original game provides.
+Not every mod wants or needs to depend on the framework. Even if yours does, the framework can only do so much; for things outside the scope of the framework, there's Harmony. It allows for patching nearly any method the original game provides.
 
 For detailed information on using Harmony, reference its official documentation [here](https://harmony.pardeike.net/articles/intro.html).
 
@@ -170,4 +170,4 @@ The patch itself is pretty simple. It just returns true, always.
 If you have some cards that are still locked , you can load up the Logbook and they should be visible now.
 Most of the example code in these tutorials is pretty useless by design, but this is actually a nice patch to have around, since it makes testing modded cards much easier-- without it, they'll show up as being "undiscovered" in the Logbook.
 
-Next: [Using the Modding Framework](https://github.com/KittenAqua/MonsterTrainModdingAPI/wiki/Using-the-Modding-Framework)
+Next: [Using the Modding Framework](https://github.com/KittenAqua/TrainworksModdingTools/wiki/Using-the-Trainworks-Modding-Tools)
