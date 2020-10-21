@@ -71,3 +71,5 @@ class AddRelicAtStartOfRunPatch
 ```
 
 This will add the relic at the start of a new run, making it very easy to test.
+
+Next: [Custom Clans](https://github.com/KittenAqua/TrainworksModdingTools/wiki/Custom-Clans)
