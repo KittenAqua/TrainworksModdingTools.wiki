@@ -8,7 +8,7 @@ A word of warning: this tutorial is quite long, and it assumes you've gone throu
 
 For this tutorial, we will be creating the fantastically named "Test Clan." We're not doing it all in one step this time, though. First we're going to establish the absolute basics, and once that's up and running we'll come back to fill in the details.
 
-First thing we need to do is make some sprites for the clan icon. Or rather, we would need to... if I hadn't already done it. Acquire the clan icon [here](https://i.postimg.cc/G4cXq1gD/testclan-large.png) and the silhouette icon [here.](https://i.postimg.cc/HV0SwLzH/testclan-silhouette.png) There are actually three different clan icon sizes, but the large one alone is sufficient; the game will handle the downsizing for us.
+First thing we need to do is make some sprites for the clan icon. Or rather, we would need to... if I hadn't already done it! Acquire the clan icon [here](https://i.postimg.cc/G4cXq1gD/testclan-large.png) and the silhouette icon [here.](https://i.postimg.cc/HV0SwLzH/testclan-silhouette.png) There are actually three different clan icon sizes, but the large one alone is sufficient; the game will handle the downsizing for us.
 
 Usually when I post code examples I post the builder alone and let you figure out how you want to organize it, but this time it's important that we set the ID aside.
 
