@@ -52,7 +52,7 @@ This is very long and intimidating, but it's actually extremely simple. Promise.
 - `Name`: Whatever you want. Note that it'll be the same in all languages. If you want to do localization, you should set `NameKey` instead. Find details on usage in the custom localization tutorial.
 - `Description`: This is the card text, excluding traits like piercing (which add themselves). Note the `[effect0.power]`. This is how you get numbers to show up in your card description. Don't hardcode them! Get them from your effects instead. In this case, it'll get the power of the effect at index 0 in the card's effects list.
 - `Cost`: The ember cost. Pretty self-explanatory.
-- `Rarity`: Of particular note here is the Starter rarity. If a custom card is marked as starter rarity, it'll automatically be used for the clan's starter cards.
+- `Rarity`: The valid rarities are common, uncommon, rare, starter, and champion.
 - `TargetsRoom` and `Targetless`: Values for these aren't always obvious. When in doubt, look up a card with a similar targeting mechanism in AssetStudio and copy it.
 - `ClanID`: You can either get a vanilla clan ID from the framework constants or use a custom one.
 - `AssetPath`: This is the path relative to the location of your plugin dll. For cards, it sets the card art.
