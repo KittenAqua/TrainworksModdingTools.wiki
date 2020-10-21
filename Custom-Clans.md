@@ -56,11 +56,11 @@ And that's it! Clans sure are easy, right? So let's just boot up the game, start
 
 If your clan has no associated banner, it will crash as soon as you click the play button, so we need to add one. That means more art assets! Prepare your eyes for the most hideous banner you'll hopefully ever see:
 
-[Disabled sprite](https://i.postimg.cc/VNhS9PG0/Test-Clan-Banner-Disabled.png)
-[Disabled + Visited](https://i.postimg.cc/xTPcxzp2/Test-Clan-Banner-Visited-Disabled.png)
-[Enabled](https://i.postimg.cc/ZRyWVs27/Test-Clan-Banner-Enabled.png)
-[Frozen](https://i.postimg.cc/GhR4xQQK/Test-Clan-Banner-Frozen.png)
-[Glow](https://i.postimg.cc/MH7v8MW1/Test-Clan-Banner-Glow.png)
+[Disabled sprite](https://i.postimg.cc/VNhS9PG0/Test-Clan-Banner-Disabled.png)  
+[Disabled + Visited](https://i.postimg.cc/xTPcxzp2/Test-Clan-Banner-Visited-Disabled.png)  
+[Enabled](https://i.postimg.cc/ZRyWVs27/Test-Clan-Banner-Enabled.png)  
+[Frozen](https://i.postimg.cc/GhR4xQQK/Test-Clan-Banner-Frozen.png)  
+[Glow](https://i.postimg.cc/MH7v8MW1/Test-Clan-Banner-Glow.png)  
 [Minimap](https://i.postimg.cc/prbp7Yt2/Test-Clan-Banner-Minimap.png)
 
 First we'll make a card pool for our banner:
