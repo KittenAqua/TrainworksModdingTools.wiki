@@ -68,7 +68,7 @@ Once all the appropriate fields are set, we need to do two things:
 You could do these two steps separately, but since doing them together is so common, builders that need to register content provide a `BuildAndRegister()` method that saves you the trouble.
 
 If you haven't already, take a look at the [Using Harmony](https://github.com/KittenAqua/TrainworksModdingTools/wiki/Using-Harmony) tutorial. The last patch in it shows all cards in the logbook, which is convenient for testing.  
-If you boot up the game, go to the logbook, and search for Not Horn Break, you should see it doing exactly what we expect it to. If not, check the log for errors, and read over the previous steps again to make sure you've done everything properly. If you can't figure it out, ask in [the modding Discord](link) and we can help.
+If you boot up the game, go to the logbook, and search for Not Horn Break, you should see it doing exactly what we expect it to. If not, check the log for errors, and read over the previous steps again to make sure you've done everything properly. If you can't figure it out, ask in [the modding Discord](https://discord.com/invite/monstertrain) and we can help.
 
 Now, this raises the question: how can I test to make sure my card works? Easiest way's with another Harmony patch.
 
