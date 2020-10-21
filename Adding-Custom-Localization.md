@@ -1,6 +1,6 @@
 # Custom Localization
 
-Custom Localization is supported by the API, by loading a CSV file. There are two parts to implementing it in your mod!
+Custom Localization is supported by the framework, by loading a CSV file. There are two parts to implementing it in your mod!
 
 ## Patching in the file loader
 
