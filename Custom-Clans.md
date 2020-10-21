@@ -167,7 +167,7 @@ A few things to point out here.
 - `StarterCardData`: The name says it all. Fun fact: as you can see in this example, the card doesn't need to be marked with a starter card rarity, and the clan doesn't matter.
 - You may notice the omission of several fields. "Why, this is much simpler than Blue-Eyes White Dragon was!", you may exclaim. Because champion cards are guaranteed to be monster cards, the ChampionCardDataBuilder can handle the obvious parts for us. This is all that's needed to put our champion in the game.
 
-This time, if you build, boot up the game, and start a run, you'll actually make it in! Don't visit any champ upgrade stations, though. We didn't give our champion any upgrade paths so it'll break the game. Again, we'll fill in that stuff next tutorial. For this one 
+This time, if you build, boot up the game, and start a run, you'll actually make it in! Don't visit any champ upgrade stations, though. We didn't give our champion any upgrade paths so it'll break the game. Again, we'll fill in that stuff next tutorial.
 
 ## Filling our clan with content
 
