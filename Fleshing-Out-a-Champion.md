@@ -4,4 +4,4 @@ This tutorial assumes you've already worked through [the previous one on custom 
 
 ## Adding an upgrade path
 
-todo :D
+coming soon :D
