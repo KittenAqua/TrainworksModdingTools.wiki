@@ -56,7 +56,7 @@ This is very long and intimidating, but it's actually extremely simple. Promise.
 - `TargetsRoom` and `Targetless`: Values for these aren't always obvious. When in doubt, look up a card with a similar targeting mechanism in AssetStudio and copy it.
 - `ClanID`: You can either get a vanilla clan ID from the framework constants or use a custom one.
 - `AssetPath`: This is the path relative to the location of your plugin dll. For cards, it sets the card art.
-- `CardPoolIDs`: The card pools the card can appear in. For most spell cards, you'll want the MegaPool, which is the one used by the game for most things. Monster cards are a bit different - see the dedicated monster card tutorial for details.
+- `CardPoolIDs`: The card pools the card can appear in. For most spell cards, you'll want the MegaPool, which is the one used by the game for most things. Monster cards are a bit different - see [the dedicated monster card tutorial](https://github.com/KittenAqua/TrainworksModdingTools/wiki/Custom-Monster-Cards) for details.
 - `EffectBuilders`: Just like how there's a CardDataBuilder to help build CardData, there are also CardEffectDataBuilders to help build CardEffectData. Card effects all use their parameters differently; some effects might not use `ParamInt`, for example. The best way to figure out how to make a given card effect is to look up a card with it in AssetStudio.
 - `TraitBuilders`: Same as above.
 
