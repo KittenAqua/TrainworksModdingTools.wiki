@@ -28,10 +28,10 @@ class TestClan
             CardStyle = ClassCardStyle.Stygian,
             IconAssetPaths = new List<string>
             {
-                "assets/testclan-small.png",
-                "assets/testclan-large.png",
-                "assets/testclan-large.png",
-                "assets/testclan-silhouette.png"
+                "assets/testclan-small.png",  //It can be - or _ depending the name of the image you downloaded
+                "assets/testclan-large.png",  //It can be - or _ depending the name of the image you downloaded
+                "assets/testclan-large.png",  //It can be - or _ depending the name of the image you downloaded
+                "assets/testclan-silhouette.png" //It can be - or _ depending the name of the image you downloaded
             },
             UiColor = new Color(0.1f, 0.8f, 0.8f, 1f),
             UiColorDark = new Color(0.05f, 0.5f, 0.5f, 1f),
