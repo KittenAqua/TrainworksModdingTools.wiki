@@ -3,7 +3,7 @@
     * [Setting up a mod](https://github.com/KittenAqua/MonsterTrainModdingAPI/wiki/Setting-up-a-mod)
     * [Modding Tools](https://github.com/KittenAqua/MonsterTrainModdingAPI/wiki/Modding-Tools)
     * [Using Harmony](https://github.com/KittenAqua/MonsterTrainModdingAPI/wiki/Using-Harmony)
-    * [Using the Modding Framework](https://github.com/KittenAqua/MonsterTrainModdingAPI/wiki/Using-the-Modding-Framework)
+    * [Using the Modding Framework](https://github.com/KittenAqua/TrainworksModdingTools/wiki/Using-the-Trainworks-Modding-Tools)
     * [Modifying an Existing Card](https://github.com/KittenAqua/MonsterTrainModdingAPI/wiki/Modifying-an-Existing-Card)
     * [Custom Spell Cards](https://github.com/KittenAqua/MonsterTrainModdingAPI/wiki/Custom-Spell-Cards)
     * [Custom Monster Cards](https://github.com/KittenAqua/MonsterTrainModdingAPI/wiki/Custom-Monster-Cards)
