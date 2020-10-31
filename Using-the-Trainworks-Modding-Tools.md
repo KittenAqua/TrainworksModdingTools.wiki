@@ -22,7 +22,7 @@ Have your plugin implement the `IInitializable` interface. All told, it'll proba
 [BepInPlugin("com.name.package.generic", "Test Plugin", "0.1.0")]
 [BepInProcess("MonsterTrain.exe")]
 [BepInProcess("MtLinkHandler.exe")]
-[BepInDependency("api.modding.train.monster")]
+[BepInDependency("tools.modding.trainworks")]
 public class TestPlugin : BaseUnityPlugin, IInitializable
 {
     private void Awake()
