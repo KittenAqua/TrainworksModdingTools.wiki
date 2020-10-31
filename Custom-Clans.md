@@ -1,3 +1,5 @@
+![glitter!!!!!](https://cdn.shopify.com/s/files/1/0169/1980/products/iPhoto-6_71e34a82-9ff6-4ea1-8f18-20a6fa24cf4c_grande.jpg?v=1415152812)
+
 # Custom Clans
 
 That's right. It's finally time.
