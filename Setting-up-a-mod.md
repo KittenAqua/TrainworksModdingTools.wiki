@@ -6,7 +6,7 @@ Before you can begin adding content, you have to set up the mod to use the modlo
 
 ## Setting up a Visual Studio project
 
-Either copy the existing test mod or create a new Visual Studio project (C# .NET standard class library). You'll want to reference the following dlls from the MonsterTrain_Data/Managed folder in the game directory:
+Either copy the existing test mod or create a new Visual Studio project (C# .NET standard class library). The project must target netstandard2.0. You'll want to reference the following dlls from the MonsterTrain_Data/Managed folder in the game directory:
 
 - Assembly-CSharp.dll (contains most of the game code)
 - UnityEngine.dll (for various Unity things)
