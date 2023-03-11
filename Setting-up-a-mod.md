@@ -11,6 +11,7 @@ Either copy the existing test mod or create a new Visual Studio project (C# .NET
 - Assembly-CSharp.dll (contains most of the game code)
 - UnityEngine.dll (for various Unity things)
 - UnityEngine.CoreModule.dll (for MonoBehaviours)
+- Unity.Addressables.dll
 
 Also reference the following dlls from the modloader (most likely at the following directory: `C:\Program Files (x86)\Steam\steamapps\workshop\content\1102190\2187468759\BepInEx\core`):
 
