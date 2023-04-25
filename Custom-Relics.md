@@ -9,15 +9,15 @@ Download the relic art [here](https://i.postimg.cc/k58SCdhn/wimpcicle.png).
 Wimp-cicle, like its namesake, generates a card at the start of your turn. This time it's not an imp but a Train Steward. The first thing we need to do is create a card pool.
 
 ```
-CardPool cardPool = UnityEngine.ScriptableObject.CreateInstance<CardPool>();
-var cardDataList = (Malee.ReorderableArray<CardData>)AccessTools.Field(typeof(CardPool), "cardDataList").GetValue(cardPool);
-var trainSteward = CustomCardManager.GetCardDataByID(VanillaCardIDs.TrainSteward);
-cardDataList.Add(trainSteward);
+CardPool cardPool = new CardPoolBuilder {
+    CardPoolID = "Wimp-ciclePool",
+    CardIDs = {VanillaCardIDs.TrainSteward}
+}.Build();
 ```
 
-Card pools are a bit weird by Monster Train standards. You have some, like the MegaPool, that have tons and tons of cards in them. Then you have some, like the StingOnlyPool, that have exactly one. As it turns out, there actually *is* a TrainStewardOnly pool as well, but unlike CardData, CharacterData, etc. card pools aren't stored in a global list, so we can't easily grab it. Since this one's small it's more straightforward to just make it ourselves.
+Card pools are a bit weird by Monster Train standards. You have some, like the MegaPool, that have tons and tons of cards in them. Then you have some, like the StingOnlyPool, that have exactly one. As it turns out, there actually *is* a TrainStewardOnly pool as well, but unlike CardData, CharacterData, etc., card pools aren't stored in a global list, so we can't easily grab it. Since this one's small, it's more straightforward to just make it ourselves.
 
-Relics, like cards and characters and any other form of content, are made using a builder.
+Relics, like cards, characters, and any other form of content, are made using a builder.
 
 ```
 new CollectableRelicDataBuilder
@@ -53,14 +53,14 @@ new CollectableRelicDataBuilder
 - `ParamCardPool`: The card pool to choose cards from. Since our card pool only has Train Steward in it, it'll always choose Train Steward. If we made a pool of, for example, all the starter cards, it'd choose one of those at random instead.
 - `ParamTrigger`: When the relic effect fires. In this case it's "PreCombat", which is actually the start of your turn.
 - `ParamTargetMode`: Who the relic effect targets. Why Imp-cicle targets the unit in front is anyone's guess, but it does, and thus so do we.
-- `Rarity`: This is actually kind of a terrible relic, so let's make everyone's day worse by having it be a common.
+- `Rarity`: This is actually kind of a terrible relic, so let's make everyone's day worse by having it be common.
 
 If you wanted to, you could set a clan ID to restrict the relic to that clan. Leaving it off (as we did here) makes it clanless.
 
 How do we test a relic? If you have Harmony set up, you can use a Harmony patch very similar to `AddCardToStartingDeckPatch`. Here's the code:
 
 ```
-[HarmonyPatch(typeof(SaveManager), "SetupRun")]
+[HarmonyPatch(typeof(SaveManager), nameof(SaveManager.SetupRun))]
 class AddRelicAtStartOfRunPatch
 {
     static void Postfix(ref SaveManager __instance)
