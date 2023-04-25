@@ -51,9 +51,9 @@ Piercing is nice because it doesn't require reflection to make. Other traits can
 
 ## Modifying damage
 
-Modifying damage is a bit more involved.  First, we need to reach into Frozen Lance and get its damage effect. This requires us to know how Frozen Lance is set up. To help with this, we're going to open up Frozen Lance in AssetStudio.
+Modifying damage is a bit more involved.  First, we need to reach into Frozen Lance and get its damage effect. This requires us to know how Frozen Lance is set up. To help with this, we're going to look up Frozen Lance's data in AssetStudio.
 
-Sometimes the game assets don't match the card's actual name. We need to know Frozen Lance's asset name. Go back to where we got `frozenLanceID` and hover over `VanillaCardIDs.FrozenLance`. It'll tell us that the asset name is in fact `StarterIceSpear`. Let's search for that in AssetStudio.
+Sometimes the game assets don't match the card's actual name. We need to know Frozen Lance's asset name. Go back to where we got `frozenLanceID` and hover over `VanillaCardIDs.FrozenLance`. It'll tell us that the asset name is, in fact, `StarterIceSpear`. Remember this that you can either mouse over the constant to find the Asset Name. Now, let's search for `StarterIceSpear` in AssetStudio.
 
 Click it. Make sure to select the Managed folder at the prompt, and you should see Frozen Lance's card data on the right side. We're particularly interested in the effects. We see that `effects[0]` is the damage effect, and the amount of damage dealt is determined by the `paramInt` field. Now we can write the rest.
 
@@ -65,7 +65,7 @@ Unfortunately, `paramInt` is a private field, like just about everything in Mons
 
 `Traverse.Create(frozenLanceDamageEffect).Field("paramInt").SetValue(12);`
 
-Now Frozen Lance deals 12 damage. You'll note that the card text has already updated to match, as it did with Piercing.
+Now Frozen Lance deals 12 damage. You'll note that the card text has already been updated to match, as it did with Piercing.
 
 ## Adding Frostbite
 
