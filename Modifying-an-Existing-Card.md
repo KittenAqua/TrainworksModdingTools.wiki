@@ -69,40 +69,35 @@ Now Frozen Lance deals 12 damage. You'll note that the card text has already bee
 
 ## Adding Frostbite
 
-Adding status effects to existing cards is *hard,* so this is going to get quite involved. Buckle in.
+Adding status effects to existing cards is *hard*, so this is going to get quite involved. Buckle in.
 
-First we need to create the effect that'll add the Frostbite. You can find what this effect is by searching up another Frostbite card in AssetStudio, but I'll spare you the trouble and tell you that it's an `AddStatusEffect` effect.
+First we need to create the effect that'll add the Frostbite. You can find what this effect is by searching up another Frostbite card in AssetStudio, but I'll spare you the trouble and tell you that it's a `CardEffectAddStatusEffect` effect. Effects that cards have are expressed with a CardEffectData object that specifies the effect and its parameters.
 
-```
-var frostbiteEffect = new CardEffectData();
-string addStatusEffectName = VanillaCardEffectTypes.CardEffectAddStatusEffect.AssemblyQualifiedName;
-Traverse.Create(frostbiteEffect).Field("effectStateName").SetValue(addStatusEffectName);
-```
+To save some trouble with using reflection to create the data we want, we have various Builder classes for each GameData object present in the game. `CardEffectData` can be created with a `CardEffectDataBuilder`. These Builder classes are designed to create the GameData object easily and ensure that all required fields are set to prevent errors.
 
-We need to tell the effect what stuff it's going to target. Again, you can find this in AssetStudio. It's going to target the last targeted character.
-
-`Traverse.Create(frostbiteEffect).Field("targetMode").SetValue(TargetMode.LastTargetedCharacters);`
-
-The effect data has one string array that can be empty, but not null, or the game will crash with a NullPointerException. Let's quickly set it:
-
-`Traverse.Create(frostbiteEffect).Field("targetModeStatusEffectsFilter").SetValue(new string[0]);`
-
-That's the effect sorted out. Now we can make the *status* effect, which is an entirely distinct concept. No reflection needed for status effects; they're a rare example of public fields in the Monster Train codebase. We need to set the ID to frostbite's ID (fun fact: the ID is "poison" in the code, though the framework hides this), and the count to the number of stacks we want to inflict.
+Note that the above example with adding Piercing to Frozen Lance could have also been done with a Builder, specifically `CardTraitDataBuilder`.
 
 ```
-StatusEffectStackData frostbiteStatus = new StatusEffectStackData();
-frostbiteStatus.statusId = VanillaStatusEffectIDs.Frostbite;
-frostbiteStatus.count = 327;
+CardEffectData frostbiteEffect = new CardEffectDataBuilder
+{
+    EffectStateName = "CardEffectAddStatusEffect",
+    TargetMode = TargetMode.LastTargetedCharacters,
+    TargetTeamType = Team.Type.Heroes,
+    ParamStatusEffects = new StatusEffectStackData[]
+    {
+        new StatusEffectStackData {statusId = VanillaStatusEffectIDs.Frostbite, count = 327 },
+    }
+}.Build();
 ```
 
-Now let's add it to the card effect's `paramStatusEffects`.
+This is a lot to take in, so an explanation of what's going on.
 
-```
-var paramStatusEffects = new StatusEffectStackData[] { frostbiteStatus };
-Traverse.Create(frostbiteEffect).Field("paramStatusEffects").SetValue(paramStatusEffects);
-```
+1. `EffectStateName` specifies the CardEffect class that gets instantiated. In this case, the effect we want is `CardEffectAddStatusEffect`.
+2. `TargetMode` specifies what the CardEffect is going to target. Again, you can find this in AssetStudio. We want to target the last targeted character.
+3. `TargetTeamType` specifies which team to target. Heroes, Monsters, or Both. We want to target Heroes. This, combined with `TargetMode` specify the last targeted hero. Note that Heroes here means the Enemies and Monsters mean our units.
+4. `ParamStatusEffects` specifies status effect parameters to the card effect. In this case, `CardEffectAddStatusEffect` determines what status effects to add through `ParamStatusEffects`. `ParamStatusEffects` wants an array of `StatusEffectStackData`, so we create an array with one item specifying Frostbite and 327 stacks of it.
 
-And lastly, we need to add this entire effect to the Frozen Lance CardData's effects list:
+Last but not least, we need to add this entire effect to the Frozen Lance CardData's effects list:
 
 `frozenLanceData.GetEffects().Add(frostbiteEffect);`
 
