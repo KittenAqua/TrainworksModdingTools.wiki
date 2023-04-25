@@ -41,7 +41,7 @@ new CardDataBuilder
     {
         new CardEffectDataBuilder
         {
-            EffectStateType = VanillaCardEffectTypes.CardEffectSpawnMonster,
+            EffectStateName = "CardEffectSpawnMonster",
             TargetMode = TargetMode.DropTargetCharacter,
             ParamCharacterDataBuilder = new CharacterDataBuilder
             {
@@ -62,7 +62,7 @@ Much of what's here is either the same as it was for spell cards or fairly self-
 
 - `CardType`: If you want this to be a monster card, you have to set this to `CardType.Monster`. Don't forget!
 - `CardPoolIDs`: Unlike spell cards which are usually just stuffed into the MegaPool, monsters go into banner pools. Since this is a Stygian card (for now), we'll put it in the Stygian pool. We'll also put it in the UnitsAllBanner pool, which holds all banner units in the game.
-- `EffectStateType`: Notice how this is CardEffectSpawnMonster. All monster cards have this effect in common.
+- `EffectStateName`: Notice how this is CardEffectSpawnMonster. All monster cards have this effect in common.
 - `TargetMode`: Again, all monster cards will use DropTargetCharacter.
 - `ParamCharacterDataBuilder`: This is the actual character data that the monster card will summon.
 - `CharacterID`: As with CardID, this must be unique.
@@ -71,7 +71,7 @@ Much of what's here is either the same as it was for spell cards or fairly self-
 - `Health`: Its health stat.
 - `AttackDamage`: Its attack stat.
 - `AssetPath`: As with cards, this should be the path relative to your plugin dll. This will be the monster's art (which is distinct from the card's art, which we used up above). Setting it this way will only use a static image; for animated character art, see the dedicated tutorial.
-- `SubtypeKeys`: A list of keys corresponding to subtypes. This is where we use the Dragon subtype key we created higher up. If you wanted to use a vanilla subtype, you'd need to find its key, probably using AssetStudio.
+- `SubtypeKeys`: A list of keys corresponding to subtypes. This is where we use the Dragon subtype key we created higher up. If you wanted to use a vanilla subtype, All of the subtypes are documented in `Trainworks.Constants.VanillaSubtypeIDs` or you can find them in AssetStudio.
 
 Add the card to your starting deck and hop ingame to ensure that it works as expected. Congratulations! You've made your first monster card. It's agonizingly boring, so let's make another one with a bit more spice to it.
 
@@ -79,7 +79,7 @@ Add the card to your starting deck and hop ingame to ensure that it works as exp
 
 Ever-efficient, we're going to reuse the subtype we made in the previous step by creating *another* Dragon card. Download the card art [here](https://i.postimg.cc/dL021K83/dragoncostume.png) and the character art [here.](https://i.postimg.cc/Yhy1Ly33/dragoncostume-character.png)
 
-In the previous example we created our character directly in the CardDataBuilder. As you continue to make more complicated characters, you'll realize this becomes incredibly hard to read when adding many effects. So for this example (and all future ones), we'll make the character first, then the card.
+In the previous example, we created our character directly in the CardDataBuilder. As you continue to make more complicated characters, you'll realize this becomes incredibly hard to read when adding many effects. So for this example (and all future ones), we'll make the character first, then the card.
 
 This character is a dragon costume. When it takes a hit, it puts on a new costume (graphical effect not included), gaining a damage shield.
 
@@ -103,7 +103,7 @@ var dragonCostumeCharacter = new CharacterDataBuilder
             {
                 new CardEffectDataBuilder
                 {
-                    EffectStateType = VanillaCardEffectTypes.CardEffectAddStatusEffect,
+                    EffectStateName = "CardEffectAddStatusEffect",
                     TargetMode = TargetMode.Self,
                     TargetTeamType = Team.Type.Monsters,
                     ParamStatusEffects = new StatusEffectStackData[]
@@ -158,7 +158,8 @@ new CardDataBuilder
 
 This time we'll be adding a card of an existing type: a new morsel. Grab the card art [here](https://i.postimg.cc/hJzhvTbZ/applemorsel.png) and the character art [here.](https://i.postimg.cc/3ysNvNt8/applemorsel-character.png)
 
-Apple Morsel is a morsel in the same tier as Rubble Morsel. It's not very good and it'll show up a lot. Actually, playing with it will grossly skew your morsel pool towards bad cards, so don't try any serious runs. Its effect: it's so disgusting (because it's not a rock) that the eater takes 5 damage and gains Rage 3.
+Apple Morsel is a morsel in the same tier as Rubble Morsel. It's not very good and it'll show up a lot. Actually, playing with it will grossly skew your morsel pool toward bad cards, so don't try any serious runs. Its effect: it's so disgusting (because it's not a rock) that the eater takes 5 damage and gains Rage 3.
+
 
 As with the previous example, we'll start with the character data.
 
@@ -183,7 +184,7 @@ var appleMorselCharacter = new CharacterDataBuilder
             {
                 new CardEffectDataBuilder
                 {
-                    EffectStateType = VanillaCardEffectTypes.CardEffectAddStatusEffect,
+                    EffectStateName = "CardEffectAddStatusEffect",
                     TargetMode = TargetMode.LastFeederCharacter,
                     TargetTeamType = Team.Type.Monsters,
                     ParamStatusEffects = new StatusEffectStackData[]
@@ -197,7 +198,7 @@ var appleMorselCharacter = new CharacterDataBuilder
                 },
                 new CardEffectDataBuilder
                 {
-                    EffectStateType = VanillaCardEffectTypes.CardEffectDamage,
+                    EffectStateName = "CardEffectDamage",
                     TargetMode = TargetMode.LastFeederCharacter,
                     TargetTeamType = Team.Type.Monsters,
                     ParamInt = 5
@@ -209,12 +210,12 @@ var appleMorselCharacter = new CharacterDataBuilder
 ```
 
 - `SubtypeKeys`: This is the morsel subtype key. I found it in AssetStudio.
-- `PriorityDraw`: This defaults to true, which is what you'd want it to be for a banner unit since that's how the game knows to put it in one of your first few hands. Morsels aren't a priority draw so we set it to false here.
-- `Trigger`: For morsels it's OnEaten.
+- `PriorityDraw`: This defaults to true, which is what you'd want it to be for a banner unit since that's how the game knows to put it in one of your first few hands. Morsels aren't a priority draw, so we set it to false here.
+- `Trigger`: For morsels, it's OnEaten. This is required to make the Morsel be edible.
 - `Description`: We're using more than one effect in the description this time. `effect0` is the effect at index 0 and `effect1` is the effect at index 1 in the effects list.
 - `EffectBuilders`: The first effect here adds Rage 3 to the eater, and the second deals 5 damage.
 
-Despite this character being completely different from the last two, there's not a whole lot to say. The differences are few. You can see here how even simple building blocks can create varied designs. Let's move onto the CardDataBuilder:
+Despite this character being completely different from the last two, there's not a whole lot to say. The differences are few. You can see here how even simple building blocks can create varied designs. Let's move on to the CardDataBuilder:
 
 ```
 new CardDataBuilder
@@ -242,7 +243,7 @@ new CardDataBuilder
     {
         new CardEffectDataBuilder
         {
-            EffectStateType = VanillaCardEffectTypes.CardEffectSpawnMonster,
+            EffectStateName = "CardEffectSpawnMonster",
             TargetMode = TargetMode.DropTargetCharacter,
             ParamCharacterDataBuilder = appleMorselCharacter
         }
