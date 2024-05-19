@@ -1,3 +1,5 @@
+# These wiki pages are deprecated and are outdated. Please find the newer tutorials [here](https://github.com/brandonandzeus/Trainworks2/wiki)
+
 If you wish to use custom assets other than static images in your plugin (sounds, animations, etc), then you need to create an AssetBundle to hold all of those custom assets that can be downloaded alongside your plugin. To create an AssetBundle from basic assets, follow the steps below. 
 
 1. Install [Unity 2018.4](https://unity3d.com/get-unity/download/archive)
