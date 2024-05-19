@@ -1,3 +1,5 @@
+# These wiki pages are deprecated and are outdated. Please find the newer tutorials [here](https://github.com/brandonandzeus/Trainworks2/wiki)
+
 # Custom Relics
 
 Relics are actually very similar to cards and especially characters, so if you haven't yet, it'd be a grand idea to gander over [that tutorial](https://github.com/KittenAqua/TrainworksModTools/wiki/Custom-Monster-Cards) first.
