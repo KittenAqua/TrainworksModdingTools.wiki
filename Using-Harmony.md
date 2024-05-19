@@ -1,3 +1,5 @@
+# These wiki pages are deprecated and are outdated. Please find the newer tutorials [here](https://github.com/brandonandzeus/Trainworks2/wiki)
+
 # Using Harmony
 
 If this tutorial spooks you a bit, know that not everything is this hard; Harmony is only used to do things that the framework does not provide an easier way to do. Adding new cards, clans, and the like is much less confusing than this. If you have a difficult time wrapping your head around Harmony, jump ahead to the next tutorial and come back some other time when you've got a better grasp on things.
