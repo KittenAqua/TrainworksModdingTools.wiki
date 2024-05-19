@@ -1,3 +1,5 @@
+# These wiki pages are deprecated and are outdated. Please find the newer tutorials [here](https://github.com/brandonandzeus/Trainworks2/wiki)
+
 # Modifying an Existing Card
 
 Surprisingly, modifying existing content is actually *more difficult* than adding new content, but understanding how it works will make it easier to add your own cards later on.
