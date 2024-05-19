@@ -1,3 +1,5 @@
+# These wiki pages are deprecated and are outdated. Please find the newer tutorials [here](https://github.com/brandonandzeus/Trainworks2/wiki)
+
 # Setting up a mod
 
 If you haven't yet set up the Monster Train modloader, do that first, then come back.
