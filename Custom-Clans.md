@@ -1,3 +1,5 @@
+# These wiki pages are deprecated and are outdated. Please find the newer tutorials [here](https://github.com/brandonandzeus/Trainworks2/wiki)
+
 # Custom Clans
 
 That's right. It's finally time.
