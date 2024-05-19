@@ -1,3 +1,5 @@
+# These wiki pages are deprecated and are outdated. Please find the newer tutorials [here](https://github.com/brandonandzeus/Trainworks2/wiki)
+
 # Introduction
 Monster Train Modding API allows for the easy creation of Animated Custom Character, this guide will go over the following:
 * Dragonbones Animation
