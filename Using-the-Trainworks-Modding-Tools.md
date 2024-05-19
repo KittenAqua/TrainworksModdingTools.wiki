@@ -1,3 +1,5 @@
+# These wiki pages are deprecated and are outdated. Please find the newer tutorials [here](https://github.com/brandonandzeus/Trainworks2/wiki)
+
 # Using the Trainworks Modding Tools
 
 If all you want to do is add new cards and clans, you may not even need to touch Harmony. The [Monster Train Modding framework](https://github.com/KittenAqua/TrainworksModdingTools) provides an easy way to add new content without jumping through hoops to get there. This tutorial will focus on setting up your project to use the framework, and future ones will discuss using its various features.
