@@ -1,3 +1,5 @@
+# These wiki pages are deprecated and are outdated. Please find the newer tutorials [here](https://github.com/brandonandzeus/Trainworks2/wiki)
+
 # Custom Localization
 
 Custom Localization is supported by the framework, by loading a CSV file. There are two parts to implementing it in your mod!
