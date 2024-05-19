@@ -1,3 +1,5 @@
+# These wiki pages are deprecated and are outdated. Please find the newer tutorials [here](https://github.com/brandonandzeus/Trainworks2/wiki)
+
 # Custom Spell Cards
 
 If you haven't yet, it's recommended that you at least read through the [Modifying an Existing Card](link) tutorial to familiarize yourself with how Monster Train handles cards.
